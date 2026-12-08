@@ -2,11 +2,9 @@ name: BIST Tarama Motoru
 
 on:
   schedule:
-    # Saatler UTC cinsindendir (Türkiye saati = UTC + 3)
-    # Hafta içi 12:00, 14:00, 16:00 ve 18:20 (kapanış) TRT
     - cron: '0 9,11,13 * * 1-5'
     - cron: '20 15 * * 1-5'
-  workflow_dispatch: # Manuel çalıştırma butonu ekler
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -26,12 +24,15 @@ jobs:
       - name: Paketleri yükle
         run: pip install -r backend/requirements.txt
 
-      - name: Taramayı çalıştır
+      - name: Hisse taramasını çalıştır
         run: python backend/scanner.py
 
-      - name: Güncel veriyi repoya kaydet
+      - name: KAP ve haber taramasını çalıştır
+        run: python backend/news_scanner.py
+
+      - name: Güncel verileri repoya kaydet
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "BIST Bot"
-          git add data/bist_data.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Veri güncellendi" && git push)
+          git add data/bist_data.json data/bist_news.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Veriler ve haberler güncellendi" && git push)
