@@ -1,4 +1,5 @@
 import json
+import math
 import os
 import time
 from datetime import datetime
@@ -7,7 +8,6 @@ import pandas as pd
 import requests
 import yfinance as yf
 
-# Otomatik liste çekilemezse kullanılacak yedek liste
 FALLBACK_TICKERS = [
     "THYAO", "GARAN", "AKBNK", "ISCTR", "YKBNK", "KCHOL", "SAHOL",
     "TUPRS", "ASELS", "SISE", "BIMAS", "EREGL", "FROTO", "TOASO",
@@ -15,25 +15,60 @@ FALLBACK_TICKERS = [
     "ASTOR", "KONTR", "ARDYZ", "RYSAS", "MGROS", "AEFES", "PETKM"
 ]
 
-def fetch_all_bist_tickers():
-    """Tüm aktif BIST hisse kodlarını otomatik çeker."""
+def safe_round(val, digits=2):
+    if val is None:
+        return None
+    try:
+        f = float(val)
+        if math.isnan(f) or math.isinf(f):
+            return None
+        return round(f, digits)
+    except Exception:
+        return None
+
+def fetch_bist_fundamentals():
+    """Tüm BIST hisselerini sektör, F/K ve PD/DD verileriyle tek seferde çeker."""
     url = "https://scanner.tradingview.com/turkey/scan"
     payload = {
         "filter": [{"left": "type", "operation": "in_range", "right": ["stock"]}],
-        "columns": ["name"],
+        "columns": ["name", "sector", "price_earnings_ttm", "price_book_ratio"],
         "range": [0, 1000]
     }
+    fundamentals = {}
     try:
-        res = requests.post(url, json=payload, timeout=15)
+        res = requests.post(url, json=payload, timeout=20)
         res.raise_for_status()
         data = res.json().get("data", [])
-        tickers = sorted(list({item["d"][0].strip().upper() for item in data if item.get("d")}))
-        if len(tickers) > 100:
-            print(f"Otomatik olarak {len(tickers)} BIST hissesi bulundu.")
-            return tickers
+        for item in data:
+            d = item.get("d", [])
+            if not d or not d[0]:
+                continue
+            ticker = str(d[0]).strip().upper()
+            fundamentals[ticker] = {
+                "sector": d[1] if d[1] else "Diğer",
+                "pe": safe_round(d[2], 2),
+                "pb": safe_round(d[3], 2)
+            }
+        if len(fundamentals) > 100:
+            print(f"Otomatik olarak {len(fundamentals)} BIST hissesi ve temel verileri çekildi.")
+            return fundamentals
     except Exception as e:
-        print(f"Otomatik hisse listesi alınamadı, yedek liste kullanılacak: {e}")
-    return FALLBACK_TICKERS
+        print(f"Otomatik liste alınamadı, yedek liste kullanılacak: {e}")
+
+    return {t: {"sector": "Diğer", "pe": None, "pb": None} for t in FALLBACK_TICKERS}
+
+def get_bist100_weekly_change():
+    """BIST 100 endeksinin haftalık değişimini hesaplar (Göreceli Güç için)."""
+    try:
+        df = yf.download("XU100.IS", period="1mo", interval="1d", progress=False, auto_adjust=True)
+        close = df["Close"].dropna()
+        if isinstance(close, pd.DataFrame):
+            close = close.iloc[:, 0]
+        if len(close) >= 6:
+            return float(((close.iloc[-1] - close.iloc[-6]) / close.iloc[-6]) * 100)
+    except Exception as e:
+        print(f"XU100 verisi alınamadı: {e}")
+    return 0.0
 
 def calculate_rsi(series, period=14):
     delta = series.diff()
@@ -44,22 +79,29 @@ def calculate_rsi(series, period=14):
     rs = avg_gain / avg_loss.replace(0, np.nan)
     return 100 - (100 / (1 + rs))
 
-def calculate_momentum_score(daily_chg, weekly_chg, rvol, close_pos, rsi, above_ema20):
-    """Faz 1 başlangıç momentum skoru (0-100 arası)"""
+def calculate_momentum_score(daily_chg, weekly_chg, rs_weekly, rvol, close_pos, rsi, above_ema20, squeeze):
+    """Faz 2 gelişmiş momentum ve anomali skoru (0-100)"""
     score = 50.0
-    score += np.clip(daily_chg * 2.5, -20, 20)
-    score += np.clip(weekly_chg * 0.8, -15, 15)
+    score += np.clip(daily_chg * 2.2, -18, 18)      # Günlük ivme
+    score += np.clip(weekly_chg * 0.6, -12, 12)     # Haftalık trend
+    score += np.clip(rs_weekly * 0.6, -10, 10)      # Endekse göre ayrışma
     if rvol >= 1.5:
-        score += min((rvol - 1.0) * 6, 15)
-    score += (close_pos - 0.5) * 20
+        score += min((rvol - 1.0) * 5.5, 14)        # Hacim patlaması
+    score += (close_pos - 0.5) * 18                 # Kapanış gücü
     if above_ema20:
-        score += 5
+        score += 4
     if 55 <= rsi <= 75:
-        score += 5
+        score += 4
+    if squeeze and daily_chg > 0:
+        score += 5                                  # Sıkışma + yukarı kıpırdanma
     return round(float(np.clip(score, 0, 100)), 1)
 
 def run_scan():
-    tickers = fetch_all_bist_tickers()
+    fundamentals = fetch_bist_fundamentals()
+    tickers = sorted(list(fundamentals.keys()))
+    xu100_weekly = get_bist100_weekly_change()
+    print(f"BIST 100 Haftalık Değişim: %{xu100_weekly:.2f}")
+
     results = []
     batch_size = 100
 
@@ -71,7 +113,7 @@ def run_scan():
         try:
             raw_data = yf.download(
                 yf_symbols,
-                period="6mo",
+                period="1y",
                 interval="1d",
                 group_by="ticker",
                 auto_adjust=True,
@@ -92,7 +134,7 @@ def run_scan():
                 else:
                     df = raw_data.dropna()
 
-                if len(df) < 25:
+                if len(df) < 30:
                     continue
 
                 close = df["Close"]
@@ -106,9 +148,9 @@ def run_scan():
                     continue
 
                 week_ago_close = float(close.iloc[-6]) if len(close) >= 6 else prev_close
-
                 daily_chg = ((last_close - prev_close) / prev_close) * 100
                 weekly_chg = ((last_close - week_ago_close) / week_ago_close) * 100
+                rs_weekly = weekly_chg - xu100_weekly
 
                 avg_vol_20 = float(volume.iloc[-21:-1].mean())
                 last_vol = float(volume.iloc[-1])
@@ -122,33 +164,63 @@ def run_scan():
                 rsi_val = float(calculate_rsi(close).iloc[-1])
                 rsi_val = round(rsi_val, 1) if not np.isnan(rsi_val) else 50.0
 
+                # Bollinger Bandı Sıkışması (Son 20 günlük bant genişliği)
+                sma20 = close.rolling(20).mean()
+                std20 = close.rolling(20).std()
+                bb_width = ((4 * std20) / sma20).dropna()
+                is_squeeze = False
+                if len(bb_width) >= 20:
+                    current_bb = float(bb_width.iloc[-1])
+                    bb_percentile = float(np.percentile(bb_width.tail(60), 20))
+                    is_squeeze = current_bb <= bb_percentile and current_bb < 0.14
+
+                # 52 Haftalık Zirveye Uzaklık (%)
+                high_52w = float(high.max())
+                dist_52w = ((last_close - high_52w) / high_52w) * 100 if high_52w > 0 else 0.0
+
                 above_ema20 = last_close > ema20
                 above_ema50 = last_close > ema50
 
+                fund = fundamentals.get(ticker, {})
+                pe = fund.get("pe")
+                pb = fund.get("pb")
+                sector = fund.get("sector", "Diğer")
+
                 mom_score = calculate_momentum_score(
-                    daily_chg, weekly_chg, rvol, close_pos, rsi_val, above_ema20
+                    daily_chg, weekly_chg, rs_weekly, rvol, close_pos, rsi_val, above_ema20, is_squeeze
                 )
 
+                # Akıllı Etiketler
                 tags = []
                 if daily_chg >= 4.0 and rvol >= 1.8 and close_pos >= 0.85:
-                    tags.append("Tavan Adayı / Güçlü Alım")
+                    tags.append("Tavan Adayı")
                 if daily_chg <= -4.0 and rvol >= 1.8 and close_pos <= 0.15:
-                    tags.append("Taban Riski / Sert Satış")
+                    tags.append("Taban Riski")
                 if rvol >= 2.5:
                     tags.append("Hacim Patlaması")
-                if above_ema20 and above_ema50 and 50 <= rsi_val <= 70:
-                    tags.append("Sağlıklı Trend")
+                if is_squeeze:
+                    tags.append("Sıkışma")
+                if rs_weekly >= 5.0 and above_ema20:
+                    tags.append("Endeks Üstü")
+                if pe is not None and 0 < pe <= 15 and pb is not None and 0 < pb <= 2.5 and mom_score >= 60:
+                    tags.append("Ucuz & Güçlü")
 
                 results.append({
                     "ticker": ticker,
+                    "sector": sector,
                     "price": round(last_close, 2),
                     "daily_chg": round(daily_chg, 2),
                     "weekly_chg": round(weekly_chg, 2),
+                    "rs_weekly": round(rs_weekly, 2),
                     "rvol": rvol,
                     "close_pos": close_pos,
                     "rsi": rsi_val,
+                    "dist_52w": round(dist_52w, 1),
+                    "pe": pe,
+                    "pb": pb,
                     "above_ema20": above_ema20,
                     "above_ema50": above_ema50,
+                    "is_squeeze": is_squeeze,
                     "momentum_score": mom_score,
                     "volume_tl_m": round((last_vol * last_close) / 1_000_000, 1),
                     "tags": tags
@@ -162,6 +234,7 @@ def run_scan():
 
     output = {
         "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "xu100_weekly": round(xu100_weekly, 2),
         "total_scanned": len(results),
         "stocks": results
     }
@@ -170,7 +243,7 @@ def run_scan():
     with open("data/bist_data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
 
-    print(f"Tamamlandı! {len(results)} hisse data/bist_data.json dosyasına kaydedildi.")
+    print(f"Tamamlandı! {len(results)} hisse kaydedildi.")
 
 if __name__ == "__main__":
     run_scan()
