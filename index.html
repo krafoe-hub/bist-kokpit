@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIST Kokpit | Faz 1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://s3.tradingview.com/tv.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+
+  <!-- Üst Bar -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-xl font-bold tracking-tight text-white">BIST Kokpit</h1>
+        <p class="text-xs text-slate-400" id="statusText">Veriler yükleniyor...</p>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300" id="countBadge">0 Hisse</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- Hızlı Sekmeler -->
+    <div class="flex flex-wrap gap-2" id="tabs">
+      <button data-tab="all" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-emerald-600 text-white">Tümü</button>
+      <button data-tab="tavan" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Tavan Adayları</button>
+      <button data-tab="taban" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Taban / Satış Riski</button>
+      <button data-tab="hacim" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Hacim Patlaması</button>
+      <button data-tab="trend" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Sağlıklı Trend</button>
+    </div>
+
+    <!-- Filtre Barı -->
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3 bg-slate-900 p-4 rounded-xl border border-slate-800">
+      <input id="searchInput" type="text" placeholder="Hisse ara (ör. THYAO)"
+        class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" />
+      <input id="minRvol" type="number" step="0.1" placeholder="Min RVOL (ör. 1.5)"
+        class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" />
+      <input id="minVolTl" type="number" step="10" placeholder="Min Hacim (M TL)"
+        class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" />
+      <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer px-2">
+        <input id="onlyEma20" type="checkbox" class="rounded accent-emerald-500 w-4 h-4" />
+        Sadece EMA 20 Üstü
+      </label>
+      <button id="resetBtn" class="bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg px-3 py-2 text-sm font-medium">
+        Filtreleri Sıfırla
+      </button>
+    </div>
+
+    <!-- Tablo -->
+    <div class="overflow-x-auto bg-slate-900 rounded-xl border border-slate-800">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-slate-800/70 text-slate-300 text-xs uppercase">
+          <tr>
+            <th class="px-4 py-3 cursor-pointer" onclick="sortBy('ticker')">Hisse</th>
+            <th class="px-4 py-3 text-right cursor-pointer" onclick="sortBy('price')">Fiyat (TL)</th>
+            <th class="px-4 py-3 text-right cursor-pointer" onclick="sortBy('daily_chg')">Günlük %</th>
+            <th class="px-4 py-3 text-right cursor-pointer" onclick="sortBy('weekly_chg')">Haftalık %</th>
+            <th class="px-4 py-3 text-right cursor-pointer" onclick="sortBy('rvol')">RVOL</th>
+            <th class="px-4 py-3 text-right cursor-pointer" onclick="sortBy('close_pos')">Kapanış Gücü</th>
+            <th class="px-4 py-3 text-right cursor-pointer" onclick="sortBy('rsi')">RSI(14)</th>
+            <th class="px-4 py-3 text-right cursor-pointer" onclick="sortBy('volume_tl_m')">Hacim (M TL)</th>
+            <th class="px-4 py-3 text-right cursor-pointer" onclick="sortBy('momentum_score')">Skor</th>
+            <th class="px-4 py-3">Etiketler</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody" class="divide-y divide-slate-800"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- TradingView Grafik Modalı -->
+  <div id="chartModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-xl w-full max-w-5xl h-[80vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800">
+        <h2 id="modalTitle" class="font-bold text-lg text-white">Grafik</h2>
+        <button onclick="closeChart()" class="text-slate-400 hover:text-white text-xl font-bold px-2">&times;</button>
+      </div>
+      <div id="tvContainer" class="flex-1 w-full h-full"></div>
+    </div>
+  </div>
+
+  <script>
+    let allStocks = [];
+    let currentTab = 'all';
+    let sortKey = 'momentum_score';
+    let sortAsc = false;
+
+    async function loadData() {
+      try {
+        const res = await fetch('./data/bist_data.json?t=' + Date.now());
+        if (!res.ok) throw new Error('Veri dosyası henüz oluşturulmadı.');
+        const data = await res.json();
+        allStocks = data.stocks || [];
+        document.getElementById('statusText').textContent = `Son güncelleme: ${data.updated_at} | Taranan: ${data.total_scanned} hisse`;
+        renderTable();
+      } catch (err) {
+        document.getElementById('statusText').textContent = 'Henüz veri yok. GitHub Actions taramasını çalıştırın.';
+      }
+    }
+
+    function renderTable() {
+      const q = document.getElementById('searchInput').value.trim().toUpperCase();
+      const minRvol = parseFloat(document.getElementById('minRvol').value) || 0;
+      const minVolTl = parseFloat(document.getElementById('minVolTl').value) || 0;
+      const onlyEma20 = document.getElementById('onlyEma20').checked;
+
+      let filtered = allStocks.filter(s => {
+        if (q && !s.ticker.includes(q)) return false;
+        if (s.rvol < minRvol) return false;
+        if (s.volume_tl_m < minVolTl) return false;
+        if (onlyEma20 && !s.above_ema20) return false;
+
+        if (currentTab === 'tavan' && !s.tags.includes('Tavan Adayı / Güçlü Alım')) return false;
+        if (currentTab === 'taban' && !s.tags.includes('Taban Riski / Sert Satış')) return false;
+        if (currentTab === 'hacim' && s.rvol < 2.0) return false;
+        if (currentTab === 'trend' && !s.tags.includes('Sağlıklı Trend')) return false;
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        const valA = a[sortKey], valB = b[sortKey];
+        if (typeof valA === 'string') return sortAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+        return sortAsc ? valA - valB : valB - valA;
+      });
+
+      document.getElementById('countBadge').textContent = `${filtered.length} Hisse`;
+      const tbody = document.getElementById('tableBody');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="px-4 py-8 text-center text-slate-500">Kriterlere uyan hisse bulunamadı.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(s => {
+        const dColor = s.daily_chg > 0 ? 'text-emerald-400' : s.daily_chg < 0 ? 'text-rose-400' : 'text-slate-300';
+        const wColor = s.weekly_chg > 0 ? 'text-emerald-400' : s.weekly_chg < 0 ? 'text-rose-400' : 'text-slate-300';
+        const scoreBadge = s.momentum_score >= 75 ? 'bg-emerald-500/20 text-emerald-300' :
+                           s.momentum_score <= 35 ? 'bg-rose-500/20 text-rose-300' : 'bg-slate-800 text-slate-200';
+        const tagsHtml = s.tags.map(t => {
+          const cls = t.includes('Tavan') ? 'bg-emerald-600/30 text-emerald-300' :
+                      t.includes('Taban') ? 'bg-rose-600/30 text-rose-300' : 'bg-sky-600/20 text-sky-300';
+          return `<span class="inline-block px-2 py-0.5 rounded text-xs mr-1 mb-1 ${cls}">${t}</span>`;
+        }).join('');
+
+        return `
+          <tr onclick="openChart('${s.ticker}')" class="hover:bg-slate-800/60 cursor-pointer transition">
+            <td class="px-4 py-3 font-bold text-white">${s.ticker}</td>
+            <td class="px-4 py-3 text-right">${s.price.toFixed(2)}</td>
+            <td class="px-4 py-3 text-right font-medium ${dColor}">${s.daily_chg > 0 ? '+' : ''}${s.daily_chg}%</td>
+            <td class="px-4 py-3 text-right ${wColor}">${s.weekly_chg > 0 ? '+' : ''}${s.weekly_chg}%</td>
+            <td class="px-4 py-3 text-right ${s.rvol >= 2 ? 'text-amber-400 font-semibold' : ''}">${s.rvol}x</td>
+            <td class="px-4 py-3 text-right">${(s.close_pos * 100).toFixed(0)}%</td>
+            <td class="px-4 py-3 text-right">${s.rsi}</td>
+            <td class="px-4 py-3 text-right">${s.volume_tl_m}</td>
+            <td class="px-4 py-3 text-right"><span class="px-2 py-1 rounded font-bold ${scoreBadge}">${s.momentum_score}</span></td>
+            <td class="px-4 py-3">${tagsHtml || '<span class="text-slate-600 text-xs">-</span>'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function sortBy(key) {
+      if (sortKey === key) sortAsc = !sortAsc;
+      else { sortKey = key; sortAsc = false; }
+      renderTable();
+    }
+
+    function openChart(ticker) {
+      document.getElementById('modalTitle').textContent = `BIST:${ticker} - Canlı Grafik`;
+      document.getElementById('chartModal').classList.remove('hidden');
+      document.getElementById('chartModal').classList.add('flex');
+      document.getElementById('tvContainer').innerHTML = '';
+
+      new TradingView.widget({
+        autosize: true,
+        symbol: `BIST:${ticker}`,
+        interval: "D",
+        timezone: "Europe/Istanbul",
+        theme: "dark",
+        style: "1",
+        locale: "tr",
+        enable_publishing: false,
+        hide_side_toolbar: false,
+        container_id: "tvContainer"
+      });
+    }
+
+    function closeChart() {
+      document.getElementById('chartModal').classList.add('hidden');
+      document.getElementById('chartModal').classList.remove('flex');
+    }
+
+    // Event dinleyiciler
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.className = 'tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700';
+        });
+        btn.className = 'tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-emerald-600 text-white';
+        currentTab = btn.dataset.tab;
+        renderTable();
+      });
+    });
+
+    ['searchInput', 'minRvol', 'minVolTl', 'onlyEma20'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderTable);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('minRvol').value = '';
+      document.getElementById('minVolTl').value = '';
+      document.getElementById('onlyEma20').checked = false;
+      renderTable();
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
