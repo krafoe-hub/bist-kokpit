@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BIST Kokpit | Faz 2</title>
+  <title>BIST Kokpit | Faz 3</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://s3.tradingview.com/tv.js"></script>
 </head>
@@ -13,9 +13,20 @@
   <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20">
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h1 class="text-xl font-bold tracking-tight text-white">BIST Kokpit <span class="text-xs font-normal text-emerald-400 ml-1">Faz 2</span></h1>
+        <h1 class="text-xl font-bold tracking-tight text-white">BIST Kokpit <span class="text-xs font-normal text-emerald-400 ml-1">Faz 3</span></h1>
         <p class="text-xs text-slate-400" id="statusText">Veriler yükleniyor...</p>
       </div>
+
+      <!-- Ana Görünüm Geçişi -->
+      <div class="flex items-center gap-2 bg-slate-950 p-1 rounded-lg border border-slate-800">
+        <button id="viewScannerBtn" onclick="switchView('scanner')" class="px-3.5 py-1.5 rounded-md text-sm font-medium bg-emerald-600 text-white">
+          Tarama Tablosu
+        </button>
+        <button id="viewNewsBtn" onclick="switchView('news')" class="px-3.5 py-1.5 rounded-md text-sm font-medium text-slate-300 hover:text-white">
+          KAP & Haber Radarı <span id="newsCountPill" class="ml-1 px-1.5 py-0.5 text-xs rounded bg-slate-800">0</span>
+        </button>
+      </div>
+
       <div class="flex items-center gap-2 text-xs">
         <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300" id="xu100Badge">BIST 100 (H): -</span>
         <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300" id="countBadge">0 Hisse</span>
@@ -23,60 +34,80 @@
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 py-6 space-y-5">
+  <main class="max-w-7xl mx-auto px-4 py-6">
 
-    <!-- Hızlı Sekmeler -->
-    <div class="flex flex-wrap gap-2" id="tabs">
-      <button data-tab="all" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-emerald-600 text-white">Tümü</button>
-      <button data-tab="tavan" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Tavan Adayları</button>
-      <button data-tab="taban" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Taban Riski</button>
-      <button data-tab="sikisma" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Sıkışanlar (Patlama)</button>
-      <button data-tab="ucuz" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Ucuz & Güçlü</button>
-      <button data-tab="endeks" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Endeksten Ayrışanlar</button>
-      <button data-tab="hacim" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Hacim Patlaması</button>
+    <!-- BÖLÜM 1: HİSSE TARAMA EKRANI -->
+    <div id="scannerView" class="space-y-5">
+      <!-- Hızlı Sekmeler -->
+      <div class="flex flex-wrap gap-2" id="tabs">
+        <button data-tab="all" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-emerald-600 text-white">Tümü</button>
+        <button data-tab="tavan" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Tavan Adayları</button>
+        <button data-tab="taban" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Taban Riski</button>
+        <button data-tab="sikisma" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Sıkışanlar (Patlama)</button>
+        <button data-tab="ucuz" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Ucuz & Güçlü</button>
+        <button data-tab="endeks" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Endeksten Ayrışanlar</button>
+        <button data-tab="hacim" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Hacim Patlaması</button>
+      </div>
+
+      <!-- Filtre Barı -->
+      <div class="grid grid-cols-2 md:grid-cols-6 gap-3 bg-slate-900 p-4 rounded-xl border border-slate-800">
+        <input id="searchInput" type="text" placeholder="Hisse ara (THYAO)"
+          class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" />
+        <select id="sectorFilter" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
+          <option value="">Tüm Sektörler</option>
+        </select>
+        <input id="minRvol" type="number" step="0.1" placeholder="Min RVOL (ör. 1.5)"
+          class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" />
+        <input id="maxPe" type="number" step="1" placeholder="Max F/K (ör. 15)"
+          class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" />
+        <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer px-2">
+          <input id="onlyEma20" type="checkbox" class="rounded accent-emerald-500 w-4 h-4" />
+          EMA 20 Üstü
+        </label>
+        <button id="resetBtn" class="bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg px-3 py-2 text-sm font-medium">
+          Sıfırla
+        </button>
+      </div>
+
+      <!-- Tablo -->
+      <div class="overflow-x-auto bg-slate-900 rounded-xl border border-slate-800">
+        <table class="w-full text-left text-sm whitespace-nowrap">
+          <thead class="bg-slate-800/70 text-slate-300 text-xs uppercase">
+            <tr>
+              <th class="px-3 py-3 cursor-pointer" onclick="sortBy('ticker')">Hisse</th>
+              <th class="px-3 py-3 text-right cursor-pointer" onclick="sortBy('price')">Fiyat</th>
+              <th class="px-3 py-3 text-right cursor-pointer" onclick="sortBy('daily_chg')">Günlük %</th>
+              <th class="px-3 py-3 text-right cursor-pointer" onclick="sortBy('rs_weekly')">Endekse Göre</th>
+              <th class="px-3 py-3 text-right cursor-pointer" onclick="sortBy('rvol')">RVOL</th>
+              <th class="px-3 py-3 text-right cursor-pointer" onclick="sortBy('rsi')">RSI</th>
+              <th class="px-3 py-3 text-right cursor-pointer" onclick="sortBy('pe')">F/K</th>
+              <th class="px-3 py-3 text-right cursor-pointer" onclick="sortBy('pb')">PD/DD</th>
+              <th class="px-3 py-3 text-right cursor-pointer" onclick="sortBy('dist_52w')">Zirve %</th>
+              <th class="px-3 py-3 text-right cursor-pointer" onclick="sortBy('momentum_score')">Skor</th>
+              <th class="px-3 py-3">Etiketler</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-slate-800"></tbody>
+        </table>
+      </div>
     </div>
 
-    <!-- Filtre Barı -->
-    <div class="grid grid-cols-2 md:grid-cols-6 gap-3 bg-slate-900 p-4 rounded-xl border border-slate-800">
-      <input id="searchInput" type="text" placeholder="Hisse ara (THYAO)"
-        class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" />
-      <select id="sectorFilter" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
-        <option value="">Tüm Sektörler</option>
-      </select>
-      <input id="minRvol" type="number" step="0.1" placeholder="Min RVOL (ör. 1.5)"
-        class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" />
-      <input id="maxPe" type="number" step="1" placeholder="Max F/K (ör. 15)"
-        class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" />
-      <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer px-2">
-        <input id="onlyEma20" type="checkbox" class="rounded accent-emerald-500 w-4 h-4" />
-        EMA 20 Üstü
-      </label>
-      <button id="resetBtn" class="bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg px-3 py-2 text-sm font-medium">
-        Sıfırla
-      </button>
+    <!-- BÖLÜM 2: KAP & HABER RADARI -->
+    <div id="newsView" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 p-4 rounded-xl border border-slate-800">
+        <div class="flex flex-wrap gap-2">
+          <button data-sent="all" class="news-tab px-3.5 py-1.5 rounded-lg text-sm font-medium bg-emerald-600 text-white">Tümü</button>
+          <button data-sent="Pozitif" class="news-tab px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-emerald-300 hover:bg-slate-700">Pozitif Katalizör</button>
+          <button data-sent="Negatif" class="news-tab px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-rose-300 hover:bg-slate-700">Negatif / Risk</button>
+          <button data-sent="Nötr" class="news-tab px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Nötr</button>
+        </div>
+        <input id="newsSearch" type="text" placeholder="Haber veya hisse ara..."
+          class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm w-full md:w-64 focus:outline-none focus:border-emerald-500" />
+      </div>
+
+      <div id="newsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </div>
 
-    <!-- Tablo -->
-    <div class="overflow-x-auto bg-slate-900 rounded-xl border border-slate-800">
-      <table class="w-full text-left text-sm whitespace-nowrap">
-        <thead class="bg-slate-800/70 text-slate-300 text-xs uppercase">
-          <tr>
-            <th class="px-3 py-3 cursor-pointer" onclick="sortBy('ticker')">Hisse</th>
-            <th class="px-3 py-3 text-right cursor-pointer" onclick="sortBy('price')">Fiyat</th>
-            <th class="px-3 py-3 text-right cursor-pointer" onclick="sortBy('daily_chg')">Günlük %</th>
-            <th class="px-3 py-3 text-right cursor-pointer" onclick="sortBy('rs_weekly')">Endekse Göre</th>
-            <th class="px-3 py-3 text-right cursor-pointer" onclick="sortBy('rvol')">RVOL</th>
-            <th class="px-3 py-3 text-right cursor-pointer" onclick="sortBy('rsi')">RSI</th>
-            <th class="px-3 py-3 text-right cursor-pointer" onclick="sortBy('pe')">F/K</th>
-            <th class="px-3 py-3 text-right cursor-pointer" onclick="sortBy('pb')">PD/DD</th>
-            <th class="px-3 py-3 text-right cursor-pointer" onclick="sortBy('dist_52w')">Zirve %</th>
-            <th class="px-3 py-3 text-right cursor-pointer" onclick="sortBy('momentum_score')">Skor</th>
-            <th class="px-3 py-3">Etiketler</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody" class="divide-y divide-slate-800"></tbody>
-      </table>
-    </div>
   </main>
 
   <!-- Grafik ve Özet Kartı Modalı -->
@@ -95,36 +126,67 @@
 
   <script>
     let allStocks = [];
+    let allNews = [];
     let currentTab = 'all';
+    let currentNewsFilter = 'all';
     let sortKey = 'momentum_score';
     let sortAsc = false;
+
+    function switchView(view) {
+      const sView = document.getElementById('scannerView');
+      const nView = document.getElementById('newsView');
+      const sBtn = document.getElementById('viewScannerBtn');
+      const nBtn = document.getElementById('viewNewsBtn');
+
+      if (view === 'scanner') {
+        sView.classList.remove('hidden');
+        nView.classList.add('hidden');
+        sBtn.className = 'px-3.5 py-1.5 rounded-md text-sm font-medium bg-emerald-600 text-white';
+        nBtn.className = 'px-3.5 py-1.5 rounded-md text-sm font-medium text-slate-300 hover:text-white';
+      } else {
+        sView.classList.add('hidden');
+        nView.classList.remove('hidden');
+        nBtn.className = 'px-3.5 py-1.5 rounded-md text-sm font-medium bg-emerald-600 text-white';
+        sBtn.className = 'px-3.5 py-1.5 rounded-md text-sm font-medium text-slate-300 hover:text-white';
+      }
+    }
 
     async function loadData() {
       try {
         const res = await fetch('./data/bist_data.json?t=' + Date.now());
-        if (!res.ok) throw new Error('Veri yok');
-        const data = await res.json();
-        allStocks = data.stocks || [];
+        if (res.ok) {
+          const data = await res.json();
+          allStocks = data.stocks || [];
+          document.getElementById('statusText').textContent = `Son güncelleme: ${data.updated_at} | Taranan: ${data.total_scanned} hisse`;
+          if (data.xu100_weekly !== undefined) {
+            const xuColor = data.xu100_weekly >= 0 ? 'text-emerald-400' : 'text-rose-400';
+            document.getElementById('xu100Badge').innerHTML = `BIST 100 (H): <span class="${xuColor} font-bold">${data.xu100_weekly > 0 ? '+' : ''}${data.xu100_weekly}%</span>`;
+          }
 
-        document.getElementById('statusText').textContent = `Son güncelleme: ${data.updated_at} | Taranan: ${data.total_scanned} hisse`;
-        if (data.xu100_weekly !== undefined) {
-          const xuColor = data.xu100_weekly >= 0 ? 'text-emerald-400' : 'text-rose-400';
-          document.getElementById('xu100Badge').innerHTML = `BIST 100 (H): <span class="${xuColor} font-bold">${data.xu100_weekly > 0 ? '+' : ''}${data.xu100_weekly}%</span>`;
+          const sectors = [...new Set(allStocks.map(s => s.sector).filter(Boolean))].sort();
+          const sectorSelect = document.getElementById('sectorFilter');
+          sectors.forEach(sec => {
+            const opt = document.createElement('option');
+            opt.value = sec;
+            opt.textContent = sec;
+            sectorSelect.appendChild(opt);
+          });
+          renderTable();
         }
-
-        // Sektör listesini doldur
-        const sectors = [...new Set(allStocks.map(s => s.sector).filter(Boolean))].sort();
-        const sectorSelect = document.getElementById('sectorFilter');
-        sectors.forEach(sec => {
-          const opt = document.createElement('option');
-          opt.value = sec;
-          opt.textContent = sec;
-          sectorSelect.appendChild(opt);
-        });
-
-        renderTable();
       } catch (err) {
-        document.getElementById('statusText').textContent = 'Henüz veri yok. GitHub Actions taramasını çalıştırın.';
+        document.getElementById('statusText').textContent = 'Hisse verisi henüz yok.';
+      }
+
+      try {
+        const nRes = await fetch('./data/bist_news.json?t=' + Date.now());
+        if (nRes.ok) {
+          const nData = await nRes.json();
+          allNews = nData.news || [];
+          document.getElementById('newsCountPill').textContent = allNews.length;
+          renderNews();
+        }
+      } catch (err) {
+        document.getElementById('newsList').innerHTML = `<div class="text-slate-500 text-sm">Haber verisi henüz oluşturulmadı. GitHub Actions taramasını çalıştırın.</div>`;
       }
     }
 
@@ -202,6 +264,53 @@
       }).join('');
     }
 
+    function renderNews() {
+      const q = document.getElementById('newsSearch').value.trim().toLowerCase();
+      const filtered = allNews.filter(n => {
+        if (currentNewsFilter !== 'all' && n.sentiment !== currentNewsFilter) return false;
+        if (q && !n.title.toLowerCase().includes(q) && !n.tickers.join(' ').toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const container = document.getElementById('newsList');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-2 text-center py-8 text-slate-500">Bu filtreye uygun haber bulunamadı.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(n => {
+        const sentBadge = n.sentiment === 'Pozitif' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' :
+                          n.sentiment === 'Negatif' ? 'bg-rose-500/20 text-rose-300 border-rose-500/30' :
+                          'bg-slate-800 text-slate-300 border-slate-700';
+
+        const tickerBtns = n.tickers.map(t =>
+          `<button onclick="openChart('${t}')" class="px-2 py-0.5 rounded bg-sky-600/30 hover:bg-sky-600/50 text-sky-300 text-xs font-bold">${t}</button>`
+        ).join('');
+
+        const kwHtml = (n.keywords || []).map(k =>
+          `<span class="text-[11px] text-slate-400 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">#${k}</span>`
+        ).join('');
+
+        return `
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-slate-700 transition">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded text-xs font-semibold border ${sentBadge}">${n.sentiment}</span>
+                <span class="text-xs text-slate-500">${n.source} • ${n.published}</span>
+              </div>
+              <a href="${n.link}" target="_blank" rel="noopener noreferrer" class="block text-sm font-medium text-slate-100 hover:text-emerald-400 leading-snug">
+                ${n.title}
+              </a>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/70">
+              <div class="flex flex-wrap gap-1.5">${tickerBtns || '<span class="text-xs text-slate-600">Genel Piyasa</span>'}</div>
+              <div class="flex flex-wrap gap-1">${kwHtml}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function sortBy(key) {
       if (sortKey === key) sortAsc = !sortAsc;
       else { sortKey = key; sortAsc = false; }
@@ -211,10 +320,9 @@
     function openChart(ticker) {
       const s = allStocks.find(x => x.ticker === ticker);
       document.getElementById('modalTitle').textContent = `BIST:${ticker}`;
-      if (s) {
-        document.getElementById('modalSub').textContent =
-          `${s.sector} | F/K: ${s.pe ?? '-'} | PD/DD: ${s.pb ?? '-'} | 52H Zirveye Uzaklık: ${s.dist_52w}% | Hacim: ${s.volume_tl_m}M TL`;
-      }
+      document.getElementById('modalSub').textContent = s
+        ? `${s.sector} | F/K: ${s.pe ?? '-'} | PD/DD: ${s.pb ?? '-'} | 52H Zirveye Uzaklık: ${s.dist_52w}% | Hacim: ${s.volume_tl_m}M TL`
+        : 'Canlı Grafik';
       document.getElementById('chartModal').classList.remove('hidden');
       document.getElementById('chartModal').classList.add('flex');
       document.getElementById('tvContainer').innerHTML = '';
@@ -249,10 +357,23 @@
       });
     });
 
+    document.querySelectorAll('.news-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.news-tab').forEach(b => {
+          b.className = 'news-tab px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700';
+        });
+        btn.className = 'news-tab px-3.5 py-1.5 rounded-lg text-sm font-medium bg-emerald-600 text-white';
+        currentNewsFilter = btn.dataset.sent;
+        renderNews();
+      });
+    });
+
     ['searchInput', 'sectorFilter', 'minRvol', 'maxPe', 'onlyEma20'].forEach(id => {
       document.getElementById(id).addEventListener('input', renderTable);
       document.getElementById(id).addEventListener('change', renderTable);
     });
+
+    document.getElementById('newsSearch').addEventListener('input', renderNews);
 
     document.getElementById('resetBtn').addEventListener('click', () => {
       document.getElementById('searchInput').value = '';
