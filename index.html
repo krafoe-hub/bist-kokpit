@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BIST Kokpit | Faz 3</title>
+  <title>BIST Kokpit | Faz 4</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://s3.tradingview.com/tv.js"></script>
 </head>
@@ -13,7 +13,7 @@
   <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20">
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h1 class="text-xl font-bold tracking-tight text-white">BIST Kokpit <span class="text-xs font-normal text-emerald-400 ml-1">Faz 3</span></h1>
+        <h1 class="text-xl font-bold tracking-tight text-white">BIST Kokpit <span class="text-xs font-normal text-emerald-400 ml-1">Faz 4</span></h1>
         <p class="text-xs text-slate-400" id="statusText">Veriler yükleniyor...</p>
       </div>
 
@@ -41,9 +41,10 @@
       <!-- Hızlı Sekmeler -->
       <div class="flex flex-wrap gap-2" id="tabs">
         <button data-tab="all" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-emerald-600 text-white">Tümü</button>
+        <button data-tab="watchlist" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-amber-300 hover:bg-slate-700">★ İzleme Listem (<span id="watchCount">0</span>)</button>
         <button data-tab="tavan" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Tavan Adayları</button>
         <button data-tab="taban" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Taban Riski</button>
-        <button data-tab="sikisma" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Sıkışanlar (Patlama)</button>
+        <button data-tab="sikisma" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Sıkışanlar</button>
         <button data-tab="ucuz" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Ucuz & Güçlü</button>
         <button data-tab="endeks" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Endeksten Ayrışanlar</button>
         <button data-tab="hacim" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Hacim Patlaması</button>
@@ -74,6 +75,7 @@
         <table class="w-full text-left text-sm whitespace-nowrap">
           <thead class="bg-slate-800/70 text-slate-300 text-xs uppercase">
             <tr>
+              <th class="px-3 py-3 w-8 text-center">★</th>
               <th class="px-3 py-3 cursor-pointer" onclick="sortBy('ticker')">Hisse</th>
               <th class="px-3 py-3 text-right cursor-pointer" onclick="sortBy('price')">Fiyat</th>
               <th class="px-3 py-3 text-right cursor-pointer" onclick="sortBy('daily_chg')">Günlük %</th>
@@ -110,16 +112,35 @@
 
   </main>
 
-  <!-- Grafik ve Özet Kartı Modalı -->
-  <div id="chartModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-xl w-full max-w-5xl h-[85vh] flex flex-col overflow-hidden">
+  <!-- Grafik ve Kişisel Not Modalı -->
+  <div id="chartModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-3 md:p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-xl w-full max-w-5xl h-[90vh] flex flex-col overflow-hidden">
+      <!-- Modal Üst -->
       <div class="flex flex-wrap items-center justify-between px-4 py-3 border-b border-slate-800 gap-2">
-        <div>
-          <h2 id="modalTitle" class="font-bold text-lg text-white">Grafik</h2>
-          <p id="modalSub" class="text-xs text-slate-400"></p>
+        <div class="flex items-center gap-3">
+          <button id="modalStarBtn" onclick="toggleWatchlistFromModal()" class="text-2xl leading-none focus:outline-none">☆</button>
+          <div>
+            <h2 id="modalTitle" class="font-bold text-lg text-white">Grafik</h2>
+            <p id="modalSub" class="text-xs text-slate-400"></p>
+          </div>
         </div>
         <button onclick="closeChart()" class="text-slate-400 hover:text-white text-2xl font-bold px-2">&times;</button>
       </div>
+
+      <!-- Kişisel Not, Hedef ve Stop Alanı -->
+      <div class="bg-slate-950/70 px-4 py-3 border-b border-slate-800 grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+        <input id="noteTarget" type="number" step="0.01" placeholder="Hedef (TL)"
+          class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-emerald-300 focus:outline-none focus:border-emerald-500" />
+        <input id="noteStop" type="number" step="0.01" placeholder="Stop (TL)"
+          class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-rose-300 focus:outline-none focus:border-rose-500" />
+        <input id="noteText" type="text" placeholder="Kişisel notun (ör. Bilanço güçlü, direnç kırılımı bekleniyor...)"
+          class="md:col-span-6 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500" />
+        <button onclick="saveCurrentNote()" class="md:col-span-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg px-3 py-1.5 text-xs font-medium transition">
+          Notu Kaydet
+        </button>
+      </div>
+
+      <!-- TradingView Grafiği -->
       <div id="tvContainer" class="flex-1 w-full h-full"></div>
     </div>
   </div>
@@ -131,6 +152,60 @@
     let currentNewsFilter = 'all';
     let sortKey = 'momentum_score';
     let sortAsc = false;
+    let activeTicker = null;
+
+    // Tarayıcı Hafızası (İzleme Listesi ve Notlar)
+    let watchlist = JSON.parse(localStorage.getItem('bist_watchlist') || '[]');
+    let stockNotes = JSON.parse(localStorage.getItem('bist_notes') || '{}');
+
+    function updateWatchCount() {
+      document.getElementById('watchCount').textContent = watchlist.length;
+    }
+
+    function toggleWatchlist(ticker, e) {
+      if (e) e.stopPropagation();
+      if (watchlist.includes(ticker)) {
+        watchlist = watchlist.filter(t => t !== ticker);
+      } else {
+        watchlist.push(ticker);
+      }
+      localStorage.setItem('bist_watchlist', JSON.stringify(watchlist));
+      updateWatchCount();
+      renderTable();
+    }
+
+    function toggleWatchlistFromModal() {
+      if (!activeTicker) return;
+      toggleWatchlist(activeTicker);
+      updateModalStar();
+    }
+
+    function updateModalStar() {
+      const btn = document.getElementById('modalStarBtn');
+      const isFav = watchlist.includes(activeTicker);
+      btn.textContent = isFav ? '★' : '☆';
+      btn.className = isFav ? 'text-2xl leading-none text-amber-400' : 'text-2xl leading-none text-slate-500 hover:text-amber-300';
+    }
+
+    function saveCurrentNote() {
+      if (!activeTicker) return;
+      const target = document.getElementById('noteTarget').value.trim();
+      const stop = document.getElementById('noteStop').value.trim();
+      const text = document.getElementById('noteText').value.trim();
+
+      if (!target && !stop && !text) {
+        delete stockNotes[activeTicker];
+      } else {
+        stockNotes[activeTicker] = { target, stop, text };
+      }
+      localStorage.setItem('bist_notes', JSON.stringify(stockNotes));
+      renderTable();
+
+      const btn = event.target;
+      const orig = btn.textContent;
+      btn.textContent = 'Kaydedildi ✓';
+      setTimeout(() => btn.textContent = orig, 1200);
+    }
 
     function switchView(view) {
       const sView = document.getElementById('scannerView');
@@ -152,6 +227,7 @@
     }
 
     async function loadData() {
+      updateWatchCount();
       try {
         const res = await fetch('./data/bist_data.json?t=' + Date.now());
         if (res.ok) {
@@ -186,7 +262,7 @@
           renderNews();
         }
       } catch (err) {
-        document.getElementById('newsList').innerHTML = `<div class="text-slate-500 text-sm">Haber verisi henüz oluşturulmadı. GitHub Actions taramasını çalıştırın.</div>`;
+        document.getElementById('newsList').innerHTML = `<div class="text-slate-500 text-sm">Haber verisi henüz oluşturulmadı.</div>`;
       }
     }
 
@@ -204,6 +280,7 @@
         if (maxPe > 0 && (s.pe === null || s.pe <= 0 || s.pe > maxPe)) return false;
         if (onlyEma20 && !s.above_ema20) return false;
 
+        if (currentTab === 'watchlist' && !watchlist.includes(s.ticker)) return false;
         if (currentTab === 'tavan' && !s.tags.includes('Tavan Adayı')) return false;
         if (currentTab === 'taban' && !s.tags.includes('Taban Riski')) return false;
         if (currentTab === 'sikisma' && !s.is_squeeze) return false;
@@ -225,11 +302,18 @@
       const tbody = document.getElementById('tableBody');
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="11" class="px-4 py-8 text-center text-slate-500">Kriterlere uyan hisse bulunamadı.</td></tr>`;
+        const emptyMsg = currentTab === 'watchlist'
+          ? 'İzleme listeniz henüz boş. Hisselerin solundaki ★ yıldızına tıklayarak ekleyebilirsiniz.'
+          : 'Kriterlere uyan hisse bulunamadı.';
+        tbody.innerHTML = `<tr><td colspan="12" class="px-4 py-8 text-center text-slate-500">${emptyMsg}</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map(s => {
+        const isFav = watchlist.includes(s.ticker);
+        const note = stockNotes[s.ticker];
+        const noteIcon = note ? `<span title="Hedef: ${note.target || '-'} | Stop: ${note.stop || '-'} | ${note.text || ''}" class="ml-1 text-xs">📝</span>` : '';
+
         const dColor = s.daily_chg > 0 ? 'text-emerald-400' : s.daily_chg < 0 ? 'text-rose-400' : 'text-slate-300';
         const rsColor = s.rs_weekly > 0 ? 'text-emerald-400' : s.rs_weekly < 0 ? 'text-rose-400' : 'text-slate-400';
         const scoreBadge = s.momentum_score >= 75 ? 'bg-emerald-500/20 text-emerald-300' :
@@ -245,8 +329,11 @@
 
         return `
           <tr onclick="openChart('${s.ticker}')" class="hover:bg-slate-800/60 cursor-pointer transition">
+            <td class="px-3 py-2.5 text-center" onclick="toggleWatchlist('${s.ticker}', event)">
+              <span class="text-lg ${isFav ? 'text-amber-400' : 'text-slate-600 hover:text-amber-300'}">${isFav ? '★' : '☆'}</span>
+            </td>
             <td class="px-3 py-2.5">
-              <div class="font-bold text-white">${s.ticker}</div>
+              <div class="font-bold text-white">${s.ticker}${noteIcon}</div>
               <div class="text-[11px] text-slate-500 truncate max-w-[120px]">${s.sector || ''}</div>
             </td>
             <td class="px-3 py-2.5 text-right">${s.price.toFixed(2)}</td>
@@ -318,11 +405,19 @@
     }
 
     function openChart(ticker) {
+      activeTicker = ticker;
       const s = allStocks.find(x => x.ticker === ticker);
       document.getElementById('modalTitle').textContent = `BIST:${ticker}`;
       document.getElementById('modalSub').textContent = s
         ? `${s.sector} | F/K: ${s.pe ?? '-'} | PD/DD: ${s.pb ?? '-'} | 52H Zirveye Uzaklık: ${s.dist_52w}% | Hacim: ${s.volume_tl_m}M TL`
         : 'Canlı Grafik';
+
+      updateModalStar();
+      const note = stockNotes[ticker] || {};
+      document.getElementById('noteTarget').value = note.target || '';
+      document.getElementById('noteStop').value = note.stop || '';
+      document.getElementById('noteText').value = note.text || '';
+
       document.getElementById('chartModal').classList.remove('hidden');
       document.getElementById('chartModal').classList.add('flex');
       document.getElementById('tvContainer').innerHTML = '';
@@ -349,7 +444,9 @@
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => {
-          b.className = 'tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700';
+          b.className = b.dataset.tab === 'watchlist'
+            ? 'tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-amber-300 hover:bg-slate-700'
+            : 'tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700';
         });
         btn.className = 'tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-emerald-600 text-white';
         currentTab = btn.dataset.tab;
