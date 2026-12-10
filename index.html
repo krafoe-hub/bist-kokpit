@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BIST Kokpit | Faz 4</title>
+  <title>BIST Kokpit</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
@@ -12,23 +12,30 @@
   <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20">
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h1 class="text-xl font-bold tracking-tight text-white">BIST Kokpit <span class="text-xs font-normal text-emerald-400 ml-1">Faz 4</span></h1>
+        <h1 class="text-xl font-bold tracking-tight text-white">BIST Kokpit</h1>
         <p class="text-xs text-slate-400" id="statusText">Veriler yükleniyor...</p>
       </div>
 
       <!-- Ana Görünüm Geçişi -->
-      <div class="flex items-center gap-2 bg-slate-950 p-1 rounded-lg border border-slate-800">
-        <button id="viewScannerBtn" onclick="switchView('scanner')" class="px-3.5 py-1.5 rounded-md text-sm font-medium bg-emerald-600 text-white">
-          Tarama Tablosu
+      <div class="flex flex-wrap items-center gap-1.5 bg-slate-950 p-1 rounded-lg border border-slate-800">
+        <button id="viewScannerBtn" onclick="switchView('scanner')" class="px-3 py-1.5 rounded-md text-sm font-medium bg-emerald-600 text-white">
+          Tarama
         </button>
-        <button id="viewNewsBtn" onclick="switchView('news')" class="px-3.5 py-1.5 rounded-md text-sm font-medium text-slate-300 hover:text-white">
-          KAP & Haber Radarı <span id="newsCountPill" class="ml-1 px-1.5 py-0.5 text-xs rounded bg-slate-800">0</span>
+        <button id="viewNewsBtn" onclick="switchView('news')" class="px-3 py-1.5 rounded-md text-sm font-medium text-slate-300 hover:text-white">
+          KAP & Haber <span id="newsCountPill" class="ml-1 px-1.5 py-0.5 text-xs rounded bg-slate-800">0</span>
+        </button>
+        <button id="viewNotesBtn" onclick="switchView('notes')" class="px-3 py-1.5 rounded-md text-sm font-medium text-slate-300 hover:text-white">
+          Notlarım <span id="notesCountPill" class="ml-1 px-1.5 py-0.5 text-xs rounded bg-slate-800">0</span>
         </button>
       </div>
 
       <div class="flex items-center gap-2 text-xs">
-        <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300" id="xu100Badge">BIST 100 (H): -</span>
-        <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300" id="countBadge">0 Hisse</span>
+        <button id="syncBtn" onclick="openSyncModal()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center gap-1.5 transition border border-slate-700">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+          <span id="syncLabel">Bulut: Kapalı</span>
+        </button>
+        <span class="px-2.5 py-1.5 rounded bg-slate-800 text-slate-300 hidden sm:inline" id="xu100Badge">BIST 100 (H): -</span>
+        <span class="px-2.5 py-1.5 rounded bg-slate-800 text-slate-300" id="countBadge">0 Hisse</span>
       </div>
     </div>
   </header>
@@ -37,7 +44,6 @@
 
     <!-- BÖLÜM 1: HİSSE TARAMA EKRANI -->
     <div id="scannerView" class="space-y-5">
-      <!-- Hızlı Sekmeler -->
       <div class="flex flex-wrap gap-2" id="tabs">
         <button data-tab="all" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-emerald-600 text-white">Tümü</button>
         <button data-tab="watchlist" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-amber-300 hover:bg-slate-700">★ İzleme Listem (<span id="watchCount">0</span>)</button>
@@ -49,7 +55,6 @@
         <button data-tab="hacim" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Hacim Patlaması</button>
       </div>
 
-      <!-- Filtre Barı -->
       <div class="grid grid-cols-2 md:grid-cols-6 gap-3 bg-slate-900 p-4 rounded-xl border border-slate-800">
         <input id="searchInput" type="text" placeholder="Hisse ara (THYAO)"
           class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" />
@@ -69,7 +74,6 @@
         </button>
       </div>
 
-      <!-- Tablo -->
       <div class="overflow-x-auto bg-slate-900 rounded-xl border border-slate-800">
         <table class="w-full text-left text-sm whitespace-nowrap">
           <thead class="bg-slate-800/70 text-slate-300 text-xs uppercase">
@@ -109,13 +113,29 @@
       <div id="newsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </div>
 
+    <!-- BÖLÜM 3: GENEL NOTLARIM -->
+    <div id="notesView" class="hidden space-y-5">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+        <h2 class="text-sm font-semibold text-white">Yeni Not Ekle</h2>
+        <input id="genNoteTitle" type="text" placeholder="Başlık (ör. Aralık Piyasa Stratejim, Takip Listesi Fikirleri...)"
+          class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
+        <textarea id="genNoteBody" rows="4" placeholder="Notunu buraya yaz..."
+          class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500"></textarea>
+        <div class="flex justify-end">
+          <button onclick="addGeneralNote()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition">
+            Notu Kaydet
+          </button>
+        </div>
+      </div>
+
+      <div id="generalNotesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+
   </main>
 
-  <!-- Şirket Detay, Not ve İlgili Haberler Modalı -->
+  <!-- Şirket Detay Modalı -->
   <div id="detailModal" onclick="if(event.target === this) closeModal()" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-3 md:p-4">
     <div class="bg-slate-900 border border-slate-700 rounded-xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
-
-      <!-- Modal Üst -->
       <div class="flex flex-wrap items-center justify-between px-5 py-4 border-b border-slate-800 gap-3">
         <div class="flex items-center gap-3">
           <button id="modalStarBtn" onclick="toggleWatchlistFromModal()" class="text-2xl leading-none focus:outline-none">☆</button>
@@ -135,16 +155,10 @@
         </div>
       </div>
 
-      <!-- Modal İçerik (Kaydırılabilir) -->
       <div class="flex-1 overflow-y-auto p-5 space-y-5">
-
-        <!-- Şirket Metrik Kartları -->
         <div id="modalMetrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-
-        <!-- Etiketler -->
         <div id="modalTags" class="flex flex-wrap gap-1.5"></div>
 
-        <!-- Kişisel Not, Hedef ve Stop -->
         <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800 space-y-2.5">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Kişisel Takip & Notlarım</h3>
           <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
@@ -152,7 +166,7 @@
               class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-emerald-300 focus:outline-none focus:border-emerald-500" />
             <input id="noteStop" type="number" step="0.01" placeholder="Stop (TL)"
               class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-rose-300 focus:outline-none focus:border-rose-500" />
-            <input id="noteText" type="text" placeholder="Kişisel notun (ör. Bilanço güçlü, direnç kırılımı bekleniyor...)"
+            <input id="noteText" type="text" placeholder="Kişisel notun..."
               class="md:col-span-6 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500" />
             <button id="saveNoteBtn" onclick="saveCurrentNote()" class="md:col-span-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg px-3 py-2 text-xs font-medium transition">
               Notu Kaydet
@@ -160,7 +174,6 @@
           </div>
         </div>
 
-        <!-- İlgili KAP & Haberler -->
         <div class="space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">KAP & Haber Radarındaki İlgili Haberler</h3>
@@ -168,12 +181,38 @@
           </div>
           <div id="modalNewsList" class="space-y-2.5"></div>
         </div>
+      </div>
+    </div>
+  </div>
 
+  <!-- Bulut Senkronizasyon Modalı -->
+  <div id="syncModal" onclick="if(event.target === this) closeSyncModal()" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-xl w-full max-w-md p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-bold text-lg text-white">☁️ Bulut Senkronizasyonu</h2>
+        <button onclick="closeSyncModal()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed">
+        GitHub Token'ını bir kez girdiğinde <b>İzleme Listen, Hisse Notların ve Genel Notların</b> iş PC, ev PC ve telefon arasında otomatik eşitlenir.
+      </p>
+      <div class="space-y-2">
+        <label class="text-xs text-slate-300 font-medium">GitHub Token (ghp_...)</label>
+        <input id="ghTokenInput" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
+          class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
+      </div>
+      <p id="syncModalMsg" class="text-xs text-slate-400 min-h-[16px]"></p>
+      <div class="flex items-center justify-between gap-2 pt-2">
+        <button onclick="disconnectSync()" class="text-xs text-rose-400 hover:text-rose-300 px-2 py-1.5">Bağlantıyı Kes</button>
+        <div class="flex gap-2">
+          <button onclick="pullFromCloud(true)" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-2 rounded-lg text-xs font-medium">Şimdi Çek</button>
+          <button onclick="connectSync()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-xs font-medium">Bağlan & Eşitle</button>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
+    const GIST_FILENAME = 'bist_kokpit_sync.json';
     let allStocks = [];
     let allNews = [];
     let currentTab = 'all';
@@ -184,7 +223,220 @@
 
     let watchlist = JSON.parse(localStorage.getItem('bist_watchlist') || '[]');
     let stockNotes = JSON.parse(localStorage.getItem('bist_notes') || '{}');
+    let generalNotes = JSON.parse(localStorage.getItem('bist_general_notes') || '[]');
 
+    let ghToken = localStorage.getItem('bist_gh_token') || '';
+    let ghGistId = localStorage.getItem('bist_gh_gist_id') || '';
+
+    // --- BULUT SENKRONİZASYON (GİZLİ GIST) ---
+    function setSyncUI(status, text) {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncLabel');
+      label.textContent = text;
+      if (status === 'ok') dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+      else if (status === 'loading') dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+      else if (status === 'err') dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+      else dot.className = 'w-2 h-2 rounded-full bg-slate-500';
+    }
+
+    function openSyncModal() {
+      document.getElementById('ghTokenInput').value = ghToken;
+      document.getElementById('syncModalMsg').textContent = ghToken ? 'Bulut bağlantısı aktif.' : '';
+      document.getElementById('syncModal').classList.remove('hidden');
+      document.getElementById('syncModal').classList.add('flex');
+    }
+
+    function closeSyncModal() {
+      document.getElementById('syncModal').classList.add('hidden');
+      document.getElementById('syncModal').classList.remove('flex');
+    }
+
+    function disconnectSync() {
+      ghToken = '';
+      ghGistId = '';
+      localStorage.removeItem('bist_gh_token');
+      localStorage.removeItem('bist_gh_gist_id');
+      document.getElementById('ghTokenInput').value = '';
+      document.getElementById('syncModalMsg').textContent = 'Bağlantı kesildi.';
+      setSyncUI('off', 'Bulut: Kapalı');
+    }
+
+    async function connectSync() {
+      const token = document.getElementById('ghTokenInput').value.trim();
+      const msg = document.getElementById('syncModalMsg');
+      if (!token) {
+        msg.textContent = 'Lütfen geçerli bir GitHub Token girin.';
+        return;
+      }
+      ghToken = token;
+      localStorage.setItem('bist_gh_token', ghToken);
+      msg.textContent = 'Bağlanıyor...';
+      const ok = await pullFromCloud(true);
+      if (ok) {
+        msg.textContent = 'Bağlantı başarılı ve eşitlendi ✓';
+        setTimeout(closeSyncModal, 900);
+      } else {
+        msg.textContent = 'Bağlantı hatası! Token kodunu ve "gist" iznini kontrol edin.';
+      }
+    }
+
+    async function findOrCreateGist() {
+      if (ghGistId) return ghGistId;
+      const res = await fetch('https://api.github.com/gists?per_page=100', {
+        headers: { 'Authorization': `token ${ghToken}`, 'Accept': 'application/vnd.github+json' }
+      });
+      if (!res.ok) throw new Error('Token geçersiz');
+      const gists = await res.json();
+      const found = gists.find(g => g.files && g.files[GIST_FILENAME]);
+      if (found) {
+        ghGistId = found.id;
+        localStorage.setItem('bist_gh_gist_id', ghGistId);
+        return ghGistId;
+      }
+      // Yoksa gizli Gist oluştur
+      const createRes = await fetch('https://api.github.com/gists', {
+        method: 'POST',
+        headers: {
+          'Authorization': `token ${ghToken}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          description: 'BIST Kokpit Kişisel Senkronizasyon Verileri',
+          public: false,
+          files: {
+            [GIST_FILENAME]: {
+              content: JSON.stringify({ watchlist, stockNotes, generalNotes }, null, 2)
+            }
+          }
+        })
+      });
+      if (!createRes.ok) throw new Error('Gist oluşturulamadı');
+      const created = await createRes.json();
+      ghGistId = created.id;
+      localStorage.setItem('bist_gh_gist_id', ghGistId);
+      return ghGistId;
+    }
+
+    async function pullFromCloud(showAlert = false) {
+      if (!ghToken) {
+        setSyncUI('off', 'Bulut: Kapalı');
+        return false;
+      }
+      setSyncUI('loading', 'Eşitleniyor...');
+      try {
+        const id = await findOrCreateGist();
+        const res = await fetch(`https://api.github.com/gists/${id}?t=${Date.now()}`, {
+          headers: { 'Authorization': `token ${ghToken}`, 'Accept': 'application/vnd.github+json' }
+        });
+        if (!res.ok) throw new Error('Okuma hatası');
+        const gist = await res.json();
+        const raw = gist.files?.[GIST_FILENAME]?.content;
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.watchlist)) watchlist = parsed.watchlist;
+          if (parsed.stockNotes && typeof parsed.stockNotes === 'object') stockNotes = parsed.stockNotes;
+          if (Array.isArray(parsed.generalNotes)) generalNotes = parsed.generalNotes;
+
+          localStorage.setItem('bist_watchlist', JSON.stringify(watchlist));
+          localStorage.setItem('bist_notes', JSON.stringify(stockNotes));
+          localStorage.setItem('bist_general_notes', JSON.stringify(generalNotes));
+
+          updateWatchCount();
+          renderTable();
+          renderGeneralNotes();
+        }
+        setSyncUI('ok', 'Bulut: Eşit ✓');
+        return true;
+      } catch (err) {
+        setSyncUI('err', 'Bulut: Hata');
+        return false;
+      }
+    }
+
+    async function pushToCloud() {
+      if (!ghToken) return;
+      setSyncUI('loading', 'Kaydediliyor...');
+      try {
+        const id = await findOrCreateGist();
+        const res = await fetch(`https://api.github.com/gists/${id}`, {
+          method: 'PATCH',
+          headers: {
+            'Authorization': `token ${ghToken}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            files: {
+              [GIST_FILENAME]: {
+                content: JSON.stringify({ watchlist, stockNotes, generalNotes }, null, 2)
+              }
+            }
+          })
+        });
+        if (!res.ok) throw new Error('Yazma hatası');
+        setSyncUI('ok', 'Bulut: Eşit ✓');
+      } catch (err) {
+        setSyncUI('err', 'Bulut: Hata');
+      }
+    }
+
+    // --- GENEL NOTLARIM ---
+    function addGeneralNote() {
+      const titleEl = document.getElementById('genNoteTitle');
+      const bodyEl = document.getElementById('genNoteBody');
+      const title = titleEl.value.trim();
+      const body = bodyEl.value.trim();
+      if (!title && !body) return;
+
+      const now = new Date().toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      generalNotes.unshift({
+        id: Date.now().toString(),
+        title: title || 'Başlıksız Not',
+        body,
+        date: now
+      });
+
+      localStorage.setItem('bist_general_notes', JSON.stringify(generalNotes));
+      titleEl.value = '';
+      bodyEl.value = '';
+      renderGeneralNotes();
+      pushToCloud();
+    }
+
+    function deleteGeneralNote(id) {
+      generalNotes = generalNotes.filter(n => n.id !== id);
+      localStorage.setItem('bist_general_notes', JSON.stringify(generalNotes));
+      renderGeneralNotes();
+      pushToCloud();
+    }
+
+    function renderGeneralNotes() {
+      document.getElementById('notesCountPill').textContent = generalNotes.length;
+      const container = document.getElementById('generalNotesList');
+      if (generalNotes.length === 0) {
+        container.innerHTML = `<div class="col-span-2 text-center py-8 text-slate-500 text-sm">Henüz genel not eklemediniz. Yukarıdan ilk notunuzu oluşturabilirsiniz.</div>`;
+        return;
+      }
+      container.innerHTML = generalNotes.map(n => `
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-bold text-white text-sm">${escapeHtml(n.title)}</h3>
+              <button onclick="deleteGeneralNote('${n.id}')" class="text-slate-500 hover:text-rose-400 text-xs">Sil</button>
+            </div>
+            <p class="text-sm text-slate-300 whitespace-pre-wrap leading-relaxed">${escapeHtml(n.body)}</p>
+          </div>
+          <div class="text-[11px] text-slate-500 pt-2 border-t border-slate-800/70">${n.date}</div>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // --- İZLEME LİSTESİ & HİSSE NOTLARI ---
     function updateWatchCount() {
       document.getElementById('watchCount').textContent = watchlist.length;
     }
@@ -199,6 +451,7 @@
       localStorage.setItem('bist_watchlist', JSON.stringify(watchlist));
       updateWatchCount();
       renderTable();
+      pushToCloud();
     }
 
     function toggleWatchlistFromModal() {
@@ -227,6 +480,7 @@
       }
       localStorage.setItem('bist_notes', JSON.stringify(stockNotes));
       renderTable();
+      pushToCloud();
 
       const btn = document.getElementById('saveNoteBtn');
       const orig = btn.textContent;
@@ -235,26 +489,21 @@
     }
 
     function switchView(view) {
-      const sView = document.getElementById('scannerView');
-      const nView = document.getElementById('newsView');
-      const sBtn = document.getElementById('viewScannerBtn');
-      const nBtn = document.getElementById('viewNewsBtn');
-
-      if (view === 'scanner') {
-        sView.classList.remove('hidden');
-        nView.classList.add('hidden');
-        sBtn.className = 'px-3.5 py-1.5 rounded-md text-sm font-medium bg-emerald-600 text-white';
-        nBtn.className = 'px-3.5 py-1.5 rounded-md text-sm font-medium text-slate-300 hover:text-white';
-      } else {
-        sView.classList.add('hidden');
-        nView.classList.remove('hidden');
-        nBtn.className = 'px-3.5 py-1.5 rounded-md text-sm font-medium bg-emerald-600 text-white';
-        sBtn.className = 'px-3.5 py-1.5 rounded-md text-sm font-medium text-slate-300 hover:text-white';
-      }
+      const views = { scanner: 'scannerView', news: 'newsView', notes: 'notesView' };
+      const btns = { scanner: 'viewScannerBtn', news: 'viewNewsBtn', notes: 'viewNotesBtn' };
+      Object.keys(views).forEach(k => {
+        document.getElementById(views[k]).classList.toggle('hidden', k !== view);
+        document.getElementById(btns[k]).className = k === view
+          ? 'px-3 py-1.5 rounded-md text-sm font-medium bg-emerald-600 text-white'
+          : 'px-3 py-1.5 rounded-md text-sm font-medium text-slate-300 hover:text-white';
+      });
     }
 
     async function loadData() {
       updateWatchCount();
+      renderGeneralNotes();
+      if (ghToken) pullFromCloud();
+
       try {
         const res = await fetch('./data/bist_data.json?t=' + Date.now());
         if (res.ok) {
@@ -438,12 +687,10 @@
       document.getElementById('modalTitle').textContent = ticker;
       document.getElementById('modalSub').textContent = s ? (s.sector || 'Borsa İstanbul') : 'Borsa İstanbul';
 
-      // Hızlı dış linkler
       document.getElementById('linkTv').href = `https://tr.tradingview.com/symbols/BIST-${ticker}/`;
       document.getElementById('linkFintables').href = `https://fintables.com/sirketler/${ticker}`;
       document.getElementById('linkKap').href = `https://www.kap.org.tr/tr/bist-sirketler`;
 
-      // Skor rozeti ve metrik kartları
       const scoreBadge = document.getElementById('modalScoreBadge');
       const metricsEl = document.getElementById('modalMetrics');
       const tagsEl = document.getElementById('modalTags');
@@ -486,14 +733,12 @@
         tagsEl.innerHTML = '';
       }
 
-      // Kişisel notları doldur
       updateModalStar();
       const note = stockNotes[ticker] || {};
       document.getElementById('noteTarget').value = note.target || '';
       document.getElementById('noteStop').value = note.stop || '';
       document.getElementById('noteText').value = note.text || '';
 
-      // İlgili haberleri filtrele
       const relatedNews = allNews.filter(n =>
         (n.tickers && n.tickers.includes(ticker)) ||
         (n.title && n.title.toUpperCase().includes(ticker))
@@ -534,7 +779,7 @@
     }
 
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Escape') { closeModal(); closeSyncModal(); }
     });
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
