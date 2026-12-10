@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-10 07:34",
-  "total_news": 72,
+  "updated_at": "2026-12-10 17:03",
+  "total_news": 65,
   "news": [
     {
       "title": "Beta Enerji (BETAE): ABD'ye 2.5 Milyon Dolarlık Güç Transformatörü Sözleşmesi",
@@ -52,6 +52,19 @@
       ],
       "tickers": [
         "SSAAT"
+      ]
+    },
+    {
+      "title": "BMSTL: 2.58 Milyon Dolarlık Yeni İhracat Siparişi Aldı",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxONS1FR01MSFBPWmtETEYzcUVSdzZ1R3hXdjVGMGdtTFRmOUNXNjVKT2VKNHJfVy01OVFoZExGV1hac3N3ZzV3NFJhTUJfRVFZdUMtMWF2X01nY2FUY3otSkZWdW8xQTNtQWZucWVNMTFIMGdzTlRVM1FQREhwQU1CbThfNGI?oc=5",
+      "source": "Finans Hattı",
+      "published": "Wed, 09 Dec 2026 12:33",
+      "sentiment": "Pozitif",
+      "keywords": [
+        "sipariş"
+      ],
+      "tickers": [
+        "BMSTL"
       ]
     },
     {
@@ -107,19 +120,6 @@
       ]
     },
     {
-      "title": "MEYSU: Pay Geri Alım Programı Kapsamında 5.3 Milyon Adet Pay Toplandı",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQTlVMbExXdUppaUdsWF9JQl9NWDFpejQzVG9lczhnMFBWVS1mU0x4YnlIUS1HdFZ4R0ZZS01UbXNRVm5rNXVUOWxYdXFWczRSWnltRWJCYWZqbHdZWmtKV2YyV3dLR3B6eUtHQXEtVlk0aHc4RXpZdERJY2FrN1lpcGZPeGZSZDlCNmNqVVoxUk1KNGw4cnJCbg?oc=5",
-      "source": "Finans Hattı",
-      "published": "Mon, 07 Dec 2026 09:04",
-      "sentiment": "Pozitif",
-      "keywords": [
-        "geri alım"
-      ],
-      "tickers": [
-        "MEYSU"
-      ]
-    },
-    {
       "title": "GRSEL: Geri Alım İşlemlerinde Düzeltme Ve Güncel Veriler",
       "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPWUV4WFYtVlZXZXlGWXdZR1hBT3lUelotWXVGTUh2RDc4UlVBUHVWdmNMS0VvblVOTkVrWHU0OHZOa05lMXo0MzJnd2pGVzUxLVdLZm5NUDV1dm1lTTROMGZGMUo4YWQwOG52NUFETUJtUXgxU1hQbkNHX2hDYzdRNUFfVDY3Mkk?oc=5",
       "source": "Finans Hattı",
@@ -130,19 +130,6 @@
       ],
       "tickers": [
         "GRSEL"
-      ]
-    },
-    {
-      "title": "BESTE: 50 Milyon TL’lik Pay Geri Alım Programı Başladı",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPY2JyUGUyc0gyTUxQa2d0dnRwVThLcEZOdjJHOV9pZEY4TWhyTnVvajliZ0d0OEx3UTcwSVdra09RY3BjYzh3UE50QWlHREtKRzJlTnFnTi1NQ0JTVTF4X2tZS1VTNWtDLUF5al9RM19BdmUxTUFicTFPbFZ3MlAwOGk5RQ?oc=5",
-      "source": "Finans Hattı",
-      "published": "Mon, 07 Dec 2026 15:14",
-      "sentiment": "Pozitif",
-      "keywords": [
-        "geri alım"
-      ],
-      "tickers": [
-        "BESTE"
       ]
     },
     {
@@ -159,29 +146,16 @@
       ]
     },
     {
-      "title": "GARAN Pay Geri Alım Açıklaması: 250 Milyon TL'lik İşlem",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZUxSUVc3d3dBSzVsRW13bGRYLW5VYTBXWkZQX2RQRm4zYWRBa3FDZFRJc0FQSEVTbEdyYjZVVXEtZmNmZjNkc0ZBUlpiOGZpalJ5WlAyWG1RMzNxTTRHZDllTDFJdWcwZFYxZmE5YnR6aDVsdnhKNTJZY3BldjJnTGNGWjQyaHZHenM4?oc=5",
+      "title": "Turkcell (TCELL) Temettü Açıklaması: Brüt 4 TL Nakit Ödeme",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5VblFqV3JHV184OERLYTNjeUIyZmlhbzZpSmZFNldFVVdFbjZ6dEZJZWpKN0E4d25tRmNFeExNVE1nQW5jbzZPejRFbEFRME1GaWd5ZUZja0JzMi1KUWMwb0l0VGJLMnNNSDQtc3VLZE4zNWRzUE9tQ2c5dEwtdzg?oc=5",
       "source": "Finans Hattı",
-      "published": "Mon, 07 Dec 2026 16:22",
+      "published": "Wed, 09 Dec 2026 06:23",
       "sentiment": "Pozitif",
       "keywords": [
-        "geri alım"
+        "temettü"
       ],
       "tickers": [
-        "GARAN"
-      ]
-    },
-    {
-      "title": "TTKOM'dan 360 Bin Adetlik Pay Geri Alımı Açıklaması",
-      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQSnlrckU4VV9kZFVNejA3Y05BeTBYNVdwdERwRE1heGV0Sm1ZUE93djlvUk5qU2dPTEFOQjRVY1NMZ1N6Qk42SmtVUUdwNHJnS0MwMUZDTDhWa2kwVE9MWFZ1czRZYlRXYU5SZjRzTG9tX3pRa0ZuY296YlF6ZWF4dUVB?oc=5",
-      "source": "Finans Hattı",
-      "published": "Mon, 07 Dec 2026 16:52",
-      "sentiment": "Pozitif",
-      "keywords": [
-        "geri alım"
-      ],
-      "tickers": [
-        "TTKOM"
+        "TCELL"
       ]
     },
     {
@@ -198,35 +172,13 @@
       ]
     },
     {
-      "title": "Meka Global’in bağlı ortaklığına 2,47 milyon euroluk sipariş",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObno1YW45NEx2UUZtdVcxQ0FCbHl2SDhFLVFFQ0pJTmdUZ2ZvLU5MTzhORFJ2MDhpeXlBNHlaTjF3WHZBQkNhTEV6VkFqb0hydlIyeTVtaUI0djdsVjdvSnh6LVE1TnZaYUdYTm1SNkZrVmQ1MTYwdHZ1YUdqSDUzSkYyYTNDYkt4OVJxTDExUG16YVBP?oc=5",
-      "source": "EKOTÜRK",
-      "published": "Thu, 10 Dec 2026 05:02",
+      "title": "REEDER TEKNOLOJİ: Esas Sözleşme Tadili İçin SPK’ya Başvuru",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVGdaYUpnc0g1Y3QyWGJ4dERiaWZvNnFjbEI0YWFuMWpsbFYzekl2VWxWeUZ2OUw1bW5yTnVTLVcxSTJxQU9aUWo0VVRjaFdwNWo0TzNxRkhoUEp2eHM1UEFKRXN6Y0VhMWFYR3A3QnJ1Y3p5MGRkano4UHpBR0g3WHJ5c010MW9D?oc=5",
+      "source": "Finans Hattı",
+      "published": "Thu, 10 Dec 2026 10:13",
       "sentiment": "Pozitif",
       "keywords": [
-        "sipariş"
-      ],
-      "tickers": []
-    },
-    {
-      "title": "Meka Global, 2,46 milyon avroluk yeni iş ilişkisi kurdu",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQVXZnVE9XVTV1NXBfUlMzQko0T3ZYNVpzYm5GZDNzOEROTlpmbWxJUWl5aFJIY0FVRXpkNEc3NEpwNFAtNDFkcV92X0NoLTdKMHBVeExORnpsU1BGWm5wZVV3aFRNWmZBemxuVnpxYVRKZDBrV0dwRG9yT2dCTHJTSmtUeV8xdw?oc=5",
-      "source": "hibya.com",
-      "published": "Wed, 09 Dec 2026 13:19",
-      "sentiment": "Pozitif",
-      "keywords": [
-        "yeni iş ilişkisi"
-      ],
-      "tickers": []
-    },
-    {
-      "title": "Kalyon PV 132 milyon liralık GÜNEŞ paneli anlaşması imzaladı",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQS196RHJNenc4bTVhZ2dud1hyVEVYb0Zzb01nMXpiaVh6eG4zY01MUFF6SzBjNFpvMUdoQjRVV00wUVFZNW9rV2dvRGxNRG9DRE5OakoxM2FJZFNYMlk2N3hNZGd2T0V1eGZjZ2VkM3pHVDNSVmVGVFVEbTNiZEtLVW5jc1pLcnk0ZFZzNG41SUo0NVRuMXZRYjJxZjJWSzg?oc=5",
-      "source": "Enerji Ekonomisi",
-      "published": "Tue, 08 Dec 2026 06:51",
-      "sentiment": "Pozitif",
-      "keywords": [
-        "anlaşma"
+        "sözleşme"
       ],
       "tickers": []
     },
@@ -242,13 +194,13 @@
       "tickers": []
     },
     {
-      "title": "ULUSOY UN: Esas Sözleşme Güncellemesi KAP’ta",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1sT3hnYWRSNS1DTmtISWhtdXpKRUpsYUpKYm5YbFVNemJxM3FmVEI5MUllbHowaTVVOUFwUDZLSzhiUDQ5ampDUmpvZlZSeWJWNGRwTUFYTU1aNWdwdnN1bjhXWUNibnpIQmZ3SEIyUTU4WWFxU2c?oc=5",
-      "source": "Finans Hattı",
-      "published": "Tue, 08 Dec 2026 17:04",
+      "title": "Bahadır Kimya’dan pay geri alımı için 200 milyon TL’lik fon",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbDlnaEdOdk5RdVM0VFppYTc1b3lVNXlKUkxLZFJaSkI1MERWc1RQUGF1RDhJekJqOEFrQ2U3WmFPTHJqanVRN0lJbmxzdV90emtvLUtZQzdKcFRVc3JZZUF6UFl1VDNNdjBPYWZGbVdic2ZKaVhNVDVTS2NjUlJvRXFTeExqUzlQazZxS2NVYjMzQQ?oc=5",
+      "source": "Borsa Gundem",
+      "published": "Thu, 10 Dec 2026 10:11",
       "sentiment": "Pozitif",
       "keywords": [
-        "sözleşme"
+        "geri alım"
       ],
       "tickers": []
     },
@@ -289,6 +241,20 @@
       "tickers": []
     },
     {
+      "title": "BIST’ten ANELE ve BIGEN Hisseleri İçin Yeni Tedbir Kararı",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQMlZPa2ZwSW9JWnIyVElYdlA0d1oyWHpGNHYydWFpc3BNaFFZSGNOMEpsYW5xbWY5eE5LYk1uOEdKRVhZbTJrb20tX0tOdjdFR1RkQWJia0xpaGs0WG43RElKT0RlRlNzUmZwc2piZGZBWlpYX1U4ekRJTlVvb1FaVHQwcDEzbnl2?oc=5",
+      "source": "Finans Hattı",
+      "published": "Mon, 07 Dec 2026 18:25",
+      "sentiment": "Negatif",
+      "keywords": [
+        "tedbir"
+      ],
+      "tickers": [
+        "ANELE",
+        "BIGEN"
+      ]
+    },
+    {
       "title": "Borsa İstanbul’dan ANELE ve BIGEN paylarına yeni tedbir",
       "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxObGh4aEU5VzVXR0Q4bnl1bmdpTGttMGZFSkg3NkZMb3FwQVpjbHRiMWlzY3F0YU1RTkxIc2JUdTUyRmlTUkU5WlZweE1HaTlvMGJiS2ExQnJ5SERpUHZEMC1FLUxzWHRWY3ZnUzJ5ckV0UlhZbERCX2JpUHo2UHpuOXMtLUF2WG1MQXc?oc=5",
       "source": "EKOTÜRK",
@@ -303,36 +269,37 @@
       ]
     },
     {
-      "title": "Yüzde 303 yükselen BIGEN için tedbir kararı alındı",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE44VG5FejJlN2lEckpnZTRHejRwNFpSZDQ2a3JPUXVHMWtuQ1VLX0lQR0FPY0dRTzVjUU5zeUExWXF5QTBuSy1mcHdYaFlva056dmhfWEt1TGROSnc5MnFEd2xicHh5a2ctdzJnd2tIQUk5R3liOHpZcW16RQ?oc=5",
-      "source": "Paratic Haber",
-      "published": "Mon, 07 Dec 2026 15:55",
+      "title": "BIGEN hisseye emir paketi tedbiri ne zaman bitecek?",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPR1Nod0RlRGFDZWJzTlYxcF8wcXJmaENZSExhcE82Tl9SZUVsYkxiOXA3QWZuaUhQb2V4aTlpVDZzRUY5M0szU0lqRXdJZjdkQ1J4ZkNtc1kxTzEyaTYyLXpWZTB3cmVlaDIxc2pzT2JGTGpsUHBabUhCUmxfYnZSQ0JtNDFGUQ?oc=5",
+      "source": "Haberci TV",
+      "published": "Tue, 08 Dec 2026 06:31",
       "sentiment": "Negatif",
       "keywords": [
-        "tedbir"
+        "tedbir",
+        "emir paketi"
       ],
       "tickers": [
         "BIGEN"
       ]
     },
     {
-      "title": "ANELE paylarında brüt takas dönemi başlıyor",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPTU9xMjVWWHcyT1pXR3ZDQ1RCbm5FU1hjeDhJQUduTS1RNU9ScHh2M01KdFAzTTZsLThTRU5xVWJYeWpaVURxZWNzQm5BbWtUMGp4UnFhVjVXS0ZSd2VDeFcyeWpwaWJ3aEhBaTY3SjdzNnJUMWpkSlEtOFFpeWNRZTV5cUhlczRPbGc?oc=5",
-      "source": "Afyon Star Haber",
-      "published": "Mon, 07 Dec 2026 15:50",
-      "sentiment": "Negatif",
-      "keywords": [
-        "brüt takas"
-      ],
-      "tickers": [
-        "ANELE"
-      ]
-    },
-    {
-      "title": "BIGEN Hissesine Emir Paketi Tedbiri Getirildi",
-      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAxZTJVY2V4VVE0M1ROSFY4UE95dnhZNE12MEl4Z2J2b1hrVWY0U294VkpLcnVKcGNvT1hULU85SnNaQ29zaFRwbXVVd2plaUZ5WlJ4bHJnemhweEpQY3JkZkpiLXowVGJrWnFXR004YUhMR24yb0lz?oc=5",
+      "title": "Kartonsan (KARTN) Üzerindeki Tedbir Kalkıyor: 10 Aralık Detayları",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBrZ2dNU0VWb2NEakRIbHVYbUMwSHp3VnVVaW1CaHVaQ252ZVJac21Wd2MxSEZBTHl1cC11aWEyN1hBUFZERS1wODFXcjY0SXJnaEtwcmZONnAtSnM0cUNOX0k0WGo4WHE1dmQ4QkgtVzRCLWJrTXh4SXlLa2I3VnM?oc=5",
       "source": "Finans Hattı",
-      "published": "Mon, 07 Dec 2026 15:38",
+      "published": "Wed, 09 Dec 2026 12:37",
+      "sentiment": "Negatif",
+      "keywords": [
+        "tedbir"
+      ],
+      "tickers": [
+        "KARTN"
+      ]
+    },
+    {
+      "title": "Borsa İstanbul’dan BIGEN Paylarına Emir Paketi Tedbiri",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQUVZNTThSWVRtUUdpQTZoMGQtTjA5ajhhV1FPc2lxVU84N2lXV2ZDdDRPYzlKaUVSRHlNRHBrSHVMcXFJSzVFUm5jS2RpNHNXTmF3Q1FBTWFBRGk4T3Qwd09yZHJzU0gtbkpBU2Z4UkwzM3dIT0t1OVpoTFFPT1VHWkdXYXBkYzhRMjlzampMX2hnZDF4R2tZV0JGQXMxMEw5SUV6TFMzd1o2QQ?oc=5",
+      "source": "Para Ajansı",
+      "published": "Mon, 07 Dec 2026 18:55",
       "sentiment": "Negatif",
       "keywords": [
         "tedbir",
@@ -343,75 +310,13 @@
       ]
     },
     {
-      "title": "BIGEN paylarında emir paketi tedbiri uygulanacak",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9NMnY1RkhMTkJHc3JNSUpJMzBULThYZ0M5OXBPV01vajN4ZmxrLU1kN0puSGUyNFQySWY4U3M4ZndDTjBZVDJRdlBJR0Ytak9kakdKNjU4UWFiUGFmNXVBTVpubGwtMnhIdmp4TjBQNUI2VWpqc0FDN2JzdGljTkk?oc=5",
-      "source": "hibya.com",
-      "published": "Mon, 07 Dec 2026 15:57",
+      "title": "Borsa İstanbul günü düşüşle kapattı: Altın yükseldi",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPeWo5ZFB6RXdUYVRoX1JNMl9vSi1VRVlmT2ZRVWNVdDhTWXMyZ0t2SDU3UnRBUUZaWDFNSFJ1UThqWjBzbG5LSmtjQ3NsODBrSC1mQUd1bXdpMF90cXBmXzU4azVqazQ1a2pBUHU4X1BwNHpPWEhMVml4dUtQaUtpNGJhdmp5bDhqbGxv?oc=5",
+      "source": "Manşet Haber",
+      "published": "Tue, 08 Dec 2026 15:47",
       "sentiment": "Negatif",
       "keywords": [
-        "tedbir",
-        "emir paketi"
-      ],
-      "tickers": [
-        "BIGEN"
-      ]
-    },
-    {
-      "title": "Borsa İstanbul’dan ANELE Paylarına Brüt Takas Tedbiri",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaWUzNWQ3cUZOSWpkUm1BYTVxMHBQd1ZrcmpLOXFvV0pIVmpSaFJtRWdiWnRIS1dCVFM5SUFUV1RfVWp1UklzOU5Za0dMQUtCOGpENUhHVWtMMzhfV3FkWkdNdUc4SS1kaXFaWkFtWnFMWkp4N0JiSlNPUzBCTFFZSmhCb01LTng4YmpuMWRSYzlqdFk0dXRkWDdzN2tlYzZtWmJoOEhSNjQ?oc=5",
-      "source": "Para Ajansı",
-      "published": "Mon, 07 Dec 2026 16:45",
-      "sentiment": "Negatif",
-      "keywords": [
-        "tedbir",
-        "brüt takas"
-      ],
-      "tickers": [
-        "ANELE"
-      ]
-    },
-    {
-      "title": "Bir hisseye brüt takas tedbiri",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBaWmtaakZVcFFWcW80UzBUdi1JN3JSeElZenYxNkdkUDlhRENzZ1pMX3NYenFhVjJSdzQtNXVTWEJvMXJfa2RHYXY3RnFUUFpIbDFjN3FsWmZ2SU1VSms0VXExVmFWdmc?oc=5",
-      "source": "Rota Borsa",
-      "published": "Mon, 07 Dec 2026 15:26",
-      "sentiment": "Negatif",
-      "keywords": [
-        "tedbir",
-        "brüt takas"
-      ],
-      "tickers": []
-    },
-    {
-      "title": "Borsa İstanbul’da 3 hisseye VBTS tedbiri, fon soruşturmasında gündeme gelen hisse de dahil",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQZlBSTF9CNjFVbHhmTjhoM0swVGxsaFh1emJYUXN2QXNGX0ZVUXZoc3kzcGEtVmRqeFpDVmJnMDBYdVNwNTJoZEl5SFA5YTRJd1hUX21Dc3ItS1dxeWM4SnExX18xcW5oUktDU3g4R2c2dmFYRkkxdndmaWRUbExwa0IyYUJHNl93R3dQRzc4Q1F1cWlhY2M4UkNwRHFKS1lZQkpQd2oxcDJ0MWR2T21ULTl3NGhTMjRrNjl6ZnJwWU9EYU83ZVFPTnNkQ3VCNnc?oc=5",
-      "source": "Para Ajansı",
-      "published": "Mon, 07 Dec 2026 10:30",
-      "sentiment": "Negatif",
-      "keywords": [
-        "tedbir"
-      ],
-      "tickers": []
-    },
-    {
-      "title": "Borsa İstanbul’dan 2 hisseye tedbir kararı",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPclE5Y2wxNG03WkFieERIeTVLVmdxSXZjOTEtTUZTREQ3MFk5TDZrMjNvOFowdW5CV2ZPYWJzb0QtV2dwT2k0cGUxczZvT210bkxXQ3l0Zk9QWm9TSkJoTDFDRUdYOXRrT0tDT1Naamx6Ym1nanp4Z3NYRkl4RDV1V3BMVQ?oc=5",
-      "source": "Hisse.net",
-      "published": "Mon, 07 Dec 2026 15:56",
-      "sentiment": "Negatif",
-      "keywords": [
-        "tedbir"
-      ],
-      "tickers": []
-    },
-    {
-      "title": "Borsa İstanbul’dan iki hisseye tedbir kararı",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPeFJuVS0wckdtdjllcUJENnJVRVQ3bXpqWGgzV3dmTTZRa18xcjZQckpON1EtckR0bFE5MUxBYy1IeVN4Q05Vcm1uZkNTZkpnMWpUUWpzV2p0WE5PTUs1QnpCS1BWbUFiQnpaVlRPQlRMVlI4cHp6N2I0LVpQdnhqaFpEMUNaM2R6em05MHZicw?oc=5",
-      "source": "Borsamatik",
-      "published": "Mon, 07 Dec 2026 15:57",
-      "sentiment": "Negatif",
-      "keywords": [
-        "tedbir"
+        "düşüş"
       ],
       "tickers": []
     },
@@ -420,17 +325,6 @@
       "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQYmduanEwVGlKLXhPMzF4ZGxPczBSVHltek9mTGJreHdVRVBGZ1pCeURoXzVJbVdNeVZJRTRRZFhad2lkVm1KTFhPd2FJZVo3OTNoWkFob3JteXJ1SWc0T0xXRGRBWVJ2VnFpRmViZEZtcUZpMDVubjhCOWpldlRsT2ZHU1FrRWlzZXdrU0lOMF9IcjRjTjB5T054MWlMMmo5MHE5d2prcGRIODZxci1vYWp1c0FwLXJndVpaRU5QNVBFWjVoNXJJczVVTGNOYzNWYXRnRzJaVQ?oc=5",
       "source": "Ekonomim",
       "published": "Tue, 08 Dec 2026 13:08",
-      "sentiment": "Negatif",
-      "keywords": [
-        "düşüş"
-      ],
-      "tickers": []
-    },
-    {
-      "title": "Borsa İstanbul günü düşüşle kapattı: Altın yükseldi",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPeWo5ZFB6RXdUYVRoX1JNMl9vSi1VRVlmT2ZRVWNVdDhTWXMyZ0t2SDU3UnRBUUZaWDFNSFJ1UThqWjBzbG5LSmtjQ3NsODBrSC1mQUd1bXdpMF90cXBmXzU4azVqazQ1a2pBUHU4X1BwNHpPWEhMVml4dUtQaUtpNGJhdmp5bDhqbGxv?oc=5",
-      "source": "Manşet Haber",
-      "published": "Tue, 08 Dec 2026 15:47",
       "sentiment": "Negatif",
       "keywords": [
         "düşüş"
@@ -477,6 +371,17 @@
       ]
     },
     {
+      "title": "***TOASO*** TOFAŞ TÜRK OTOMOBİL FABRİKASI A.Ş. (Yeni İş İlişkisi)",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNUndrNmFISXctT3hOYjFhMlVvRXVEQ1VLMlVIdEZNNEhNZ0VpRm9CeHFsZ0QzcXZ4Z2VmNkJsR2lMUjVhc0o5YzZjVUpDOE1vT1NPRUNaN0FMckNXZ0ZPM3pGVkpBbFJvT0JtMzVwaWhFOFNPNnJRZU5penp2TzQ0QWhfOG1fR0ZUWXpEak9MbHc0MlFTQm9WWEtkd2pvTEdoUF9aTTY0ZjVpZFE?oc=5",
+      "source": "Bigpara",
+      "published": "Wed, 09 Dec 2026 18:52",
+      "sentiment": "Nötr",
+      "keywords": [],
+      "tickers": [
+        "TOASO"
+      ]
+    },
+    {
       "title": "KAP *** KALYON GÜNEŞ TEKNOLOJİLERİ ÜRETİM A.Ş. *** KLYPV *** Yeni İş İlişkisi",
       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNZmczSzdHRnJaVGZ3WGp6Vjd6ZEhDc1NOckVYT0RrVTFwSHN2ZkpuXzYzaTJGR0VZS3doQ0Z6WklSck90clBwOXVGeXhlYUwxNVNTcU1FVEtiYjlLUFJyUXJQX3l2d05RX2JvcW0zM2U5c0xnYkQwTV9oMmtBdGVSM2tfWWIzNjJkZEdMa3JYZ2xDUUo4V3M4TDFFbnA4dEJlU2M0ejI1NzdoSW0xOXVOM2h1TWNLWUM1dVU0?oc=5",
       "source": "Yeni Şafak",
@@ -488,17 +393,6 @@
       ]
     },
     {
-      "title": "KAP *** ATP YAZILIM VE TEKNOLOJİ A.Ş. *** ATATP *** Payların Geri Alınmasına İlişkin Bildirim",
-      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNaTBLbkRxdXFmNlJWZFpUMC1aSzNKSF9hUFR0elh0LV84QnV2RzBLdlphTzFyQjVCVy0xY3JuTjJ1S0NDMUQ5SjlRTFktRWVnOTI4SkRaLTlDdV9RcEFKZ3Q1MGZXRHk1aUItNFpfc0Z6dGF0Ri1KVWZjSk0waU0zelR1NGdWVENESzFHSFN5Z0NQZDNrS0JVWldWQ0NxQzBsQmU3OTF2cHF2b3pMVmNySFZYbHdEUkdQTDlsWHkzc3EwaXdUZTd0ejA0N2hraUh1?oc=5",
-      "source": "Yeni Şafak",
-      "published": "Mon, 07 Dec 2026 16:08",
-      "sentiment": "Nötr",
-      "keywords": [],
-      "tickers": [
-        "ATATP"
-      ]
-    },
-    {
       "title": "KAP *** YEŞİL YAPI ENDÜSTRİSİ A.Ş. *** YYAPI *** Genel Kurul İşlemlerine İlişkin Bildirim",
       "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPbHotQUNIZFB6Mk8wWHE5TzQ5RHJEUzE3VjVVMW4zbGJ3SjhiMkdER3A2NFUwZW5XODBDNVdHZ2FiTUFLanFENXBhVl9oZFl0S0tkTjBKTXZnbWVmV3R3Z2hRRmVIVk9tbElSSTZkSHFMeXdOZU94RGZpYmNQRmdCbXMtVkpNb3psX2dhTkROS3NjeG1nVVlUTXlhN3p2T2RyOGhwaTVhcG9WTDViSXd5ZmJESTVSY3N0LTgxRWEyYkJncTRjM1huVDNoYw?oc=5",
       "source": "Yeni Şafak",
@@ -507,17 +401,6 @@
       "keywords": [],
       "tickers": [
         "YYAPI"
-      ]
-    },
-    {
-      "title": "KAP *** ULUSOY UN SANAYİ VE TİCARET A.Ş. *** ULUUN *** Genel Kurul İşlemlerine İlişkin Bildirim",
-      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOX1ZaUHpFdTRvdEs4Z2ViTzg5bEtaUmtLY3lkV1hNbnhLNU85TTBQTk02bTVTVWVTNEprRm1talg0S1h4QlgwVmFVLUd0NU5QQVhfOXNMc0tCU3ZRdTNBbTlLUHVET2ZpakdNSkNxNTlGczdWQVhUM3ZnbHNxZlJUS1FIa1cxQ2lHd3l1M01iTkZUcWJzYWFDcWRtQkRFcC03Wk5GNEgtTW0xY184WEE0d1R1UVZlLXhvNm5rMGZ4RnV5aHN0dUsxbVNuek9mNklCcnpV?oc=5",
-      "source": "Yeni Şafak",
-      "published": "Mon, 07 Dec 2026 17:02",
-      "sentiment": "Nötr",
-      "keywords": [],
-      "tickers": [
-        "ULUUN"
       ]
     },
     {
@@ -554,6 +437,17 @@
       ]
     },
     {
+      "title": "KAP *** METGÜN ENERJİ YATIRIMLARI A.Ş. *** METEN *** Payların Geri Alınmasına İlişkin Bildirim",
+      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPVHZyVGtKUzRUWGt3d1FHZE5fQi1Qbk10Wkh2OFJGWVBzcUtXb241d1NpM0RUbzRoOUJYNXZZZHkycTg5MGFlLVpWaGtvT0tINzN1TFRYc25sRjFKZG5naDNidkx0dEhzdzRZOThIbVNJemJaS2ttSXNfb3V1Uno5OERuWXBSWUFfaVY3LWxUb2dNM1hfNk5lM2RyZzdSVFBYQTdxUnNaZXBXeUZuOWVzVDJHSTFEbk1aZEZBT3BNcU4xMHVsREJVQVRmSG56Zmh4Q0E?oc=5",
+      "source": "Yeni Şafak",
+      "published": "Tue, 08 Dec 2026 06:06",
+      "sentiment": "Nötr",
+      "keywords": [],
+      "tickers": [
+        "METEN"
+      ]
+    },
+    {
       "title": "KAP *** KORAY GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. *** KGYO *** Pay Dışı Sermaye Piyasası Aracı Alım Satım Bildirimi",
       "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPSDBtb3gyYjdUc1htU1VLLVJ2ZzRZMjlxMUJnaWpTNUxmQkd2ODR0R2Q1eDR2ZDhndE5VeU5DN24xWnhnRTQxaG02QXktczl2U2FpZnJPcXl4dlpOTXNJSzBxTFo0YzcxSWVLcFBiV2FfbUZvNzI4cXpoZ1ZUV1hhV0lJcnBfcVMtUUVRN21EZlJRSl82b0NidFlwRkkxMEpDVDhPaTBxMHhhYVRvVkpiMFNhSVVTaEx6Ql9qc3lBTm9OMnhtMVlCVWNrRUF4bXV6ZnRzY1BqQXJXcmZHQldGNE12M0I3UDViSFdRNw?oc=5",
       "source": "Yeni Şafak",
@@ -562,17 +456,6 @@
       "keywords": [],
       "tickers": [
         "KGYO"
-      ]
-    },
-    {
-      "title": "KAP *** METGÜN ENERJİ YATIRIMLARI A.Ş. *** METEN *** Pay Alım Satım Bildirimi",
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPeHpBT1JiWjJUTGctX3U4NEUzemVnaVlPdEdZVS1FTGNNUERVY2lfQ2s2OHlyRlh0bUJaSUFmc01aaDJLa2ZZOENWM2xZVkwxQ2FwMDFPTG5XTm9HdThfUVgwaG01RllKdzUxUnlndHhmVjdaTmJqMDhud3lHbmdVZ2ZGMWVmUUw3RkJlUmpDZFNfY1JjUl96dHRXOFFlZXk1MWZ2UHhQQS1MSXNBaHdaOTFyYjQ3NndabGhj?oc=5",
-      "source": "Yeni Şafak",
-      "published": "Tue, 08 Dec 2026 10:49",
-      "sentiment": "Nötr",
-      "keywords": [],
-      "tickers": [
-        "METEN"
       ]
     },
     {
@@ -587,14 +470,14 @@
       ]
     },
     {
-      "title": "KAP *** BORSA İSTANBUL A.Ş. *** ANELE *** BISTECH Pay Piyasası Alım Satım Sistemi Duyurusu",
-      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTTBFMUlIS1gxZ0hwTlNERzBnNTRLWUdvd3JiZXpDcHFTZHdtaURIZ1VkMExlSU40aEp6eWFIV3pEM3YxaTJfT0ZJNnJURXVrWVZ4aWd5MHpXMFN6VWxCWm4wNWtKTlZocURjRmg3d1pIRVpPWVJwYWh3dWdTTGJHaWl3QTg5YlQ3eDlQdTg2V2ZCbEI4QTcwUktpb21qRk9ET2djMUU0R09tWmhYcWU1UTdXOTFVaEpzUGVWVGZ1TWxoanlt?oc=5",
-      "source": "GZT",
-      "published": "Mon, 07 Dec 2026 15:23",
+      "title": "KAP *** METGÜN ENERJİ YATIRIMLARI A.Ş. *** METEN *** Pay Alım Satım Bildirimi",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPeHpBT1JiWjJUTGctX3U4NEUzemVnaVlPdEdZVS1FTGNNUERVY2lfQ2s2OHlyRlh0bUJaSUFmc01aaDJLa2ZZOENWM2xZVkwxQ2FwMDFPTG5XTm9HdThfUVgwaG01RllKdzUxUnlndHhmVjdaTmJqMDhud3lHbmdVZ2ZGMWVmUUw3RkJlUmpDZFNfY1JjUl96dHRXOFFlZXk1MWZ2UHhQQS1MSXNBaHdaOTFyYjQ3NndabGhj?oc=5",
+      "source": "Yeni Şafak",
+      "published": "Tue, 08 Dec 2026 10:49",
       "sentiment": "Nötr",
       "keywords": [],
       "tickers": [
-        "ANELE"
+        "METEN"
       ]
     },
     {
@@ -607,6 +490,15 @@
       "tickers": [
         "BETAE"
       ]
+    },
+    {
+      "title": "Borsada hangi şirket ne açıkladı? 10 Aralık KAP bildirimleri",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNc3dwSVIxUGI3NTVibkdDZ2lPN0NnaEFrN1dRcW1qMnQzZUtJZEtET01zck10dHA3cDNNRjFITjhXaDBOblNINzBESEFjWnBxY2VTYldhYUY0T2FVcWxJcm1lWXJ0QTJOdXlObXo0WWRoMWFzaTk2UTlUTk81Smh2ZThUNW80ZXZHMFJjNTJiVHlTclpwM0NTUnNR?oc=5",
+      "source": "CNBC-e",
+      "published": "Thu, 10 Dec 2026 14:15",
+      "sentiment": "Nötr",
+      "keywords": [],
+      "tickers": []
     },
     {
       "title": "TOFAS-TURK OTOMO - KAP Haberleri - 2026-12-09 tarihli",
@@ -645,6 +537,24 @@
       "tickers": []
     },
     {
+      "title": "Borsa İstanbul'da 4 Hissede Fiili Dolaşım Oranı Değişti",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE04V0NmNHRWUUZZVGNScGQ2ZnZmUmJxTjRpWHM2RExqclRIZExNYUp0Yi1CbXNWam5ZZ0htRElDTWFuNDJyMHl0ek5FUS1VOGVKQlFWUDY5TEZWVXVmcWZkYlU5RFp6dzBvbldZX2RYdw?oc=5",
+      "source": "Finans Hattı",
+      "published": "Tue, 08 Dec 2026 10:38",
+      "sentiment": "Nötr",
+      "keywords": [],
+      "tickers": []
+    },
+    {
+      "title": "KAP *** BORSA İSTANBUL BISTECH DEVRE KESİCİ UYGULAMASI *** VERTU *** Pay Bazında Devre Kesici Bildirimi",
+      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQUVpWcFBBbkpXckVabXpaUE11cm5jRFFRYm9KZG5fdkFqNUJCZjVoUHVDSkpEd2VoNkxtX1VYaUl3MjEzaHVJMTA3WDE5WUsyY2FlUE9iUnNqclFEYVJVWTZmZGtfczE5dlVXbFN2OEdOSTBBcnF2bVZfS3ptbmJzSUlqczB6MUN0TGtTWnh1Ukw0U3NfOW9aeVYzajJhM2JhTmhnbkpkZXBFaVRoMGp4MFF3UjhGRS1Vcko3WDc0Vl8xa1I2ZU9sOVFhNmxNYmEzNnhyQm1BYVFvN0R4UHZKRQ?oc=5",
+      "source": "Yeni Şafak",
+      "published": "Tue, 08 Dec 2026 14:13",
+      "sentiment": "Nötr",
+      "keywords": [],
+      "tickers": []
+    },
+    {
       "title": "Borsa İstanbul Pay Alım-Satım Haberleri (10 Aralık)",
       "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNQkdhTU5EemJ5REptRjlKdmE0UkpfMHlpa1BpRmlxR1F6YlFKeER6a1hnYVgweWIyaU9IYUZNS3pSZnpGLURfblVoNkpNclA1bDZ3Z0QwTXpxOURtZUMzUElIM0h2UmlQUy1wTnhqRWJSMGxBQ2VtSUhkLTJCRy04Z2dnLVd5RzAyMnc?oc=5",
       "source": "Borsa Gundem",
@@ -663,10 +573,10 @@
       "tickers": []
     },
     {
-      "title": "Fibabanka, yurt dışında 300 milyon dolara kadar borçlanma aracı ihraç etmeyi planlıyor",
-      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBJMUhLTmNJeVNfUGhuN1h0QjlmOUdEOENEWlIzVkNZTGY0THhQYm1XbF9nTDJBU295Umxv?oc=5",
-      "source": "Howl.Link",
-      "published": "Mon, 07 Dec 2026 15:31",
+      "title": "PEGASUS HAVA TAS - KAP Haberleri - 2026-12-07 tarihli",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1INkNHUjFwQXVKSWRmY1NQeHBoYVJhUWVjNVF5bWVRVWJaVUFZRDE5RlBFaGFaeEJEN2sxbGZma3o4VXN0YVBLMnVMV2ZHZ0Rpc0lzN2E4N3hWWk9SZExWMTlnYW10R3FyNzNGdF85c3dnNEx6M2N3VUdUVWROTDQ?oc=5",
+      "source": "Bloomberght",
+      "published": "Mon, 07 Dec 2026 22:10",
       "sentiment": "Nötr",
       "keywords": [],
       "tickers": []
@@ -694,6 +604,69 @@
       "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE90R090cDFtalVUMUZuWkIxRDhxY0djUzJRcVRjQXdWOWctcHdtbnpObVUtTVUzdDYxamx6TVBobzVTQWMyVmhYd0VFTWg0Y0JGNVNBV0dHWHp1UzltUW5nNW45OW8telJXbFpiMWE3Y0c2aGdFNXREcWRucHJsQ2M?oc=5",
       "source": "Borsa Gundem",
       "published": "Thu, 10 Dec 2026 06:05",
+      "sentiment": "Nötr",
+      "keywords": [],
+      "tickers": []
+    },
+    {
+      "title": "» Borsa İstanbul, hisse paralarını ertesi gün ödemeyi planlıyor",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPczB5enhyNEhabTAtTk9pdFRFazVuVVVfNlNiV1A2WHNta1EzR2ZUT2Z6cExBRk8zV1VEaHEtc0lGR3RXb0RBZE1IVFlHSXl2dkg2QlR1Tm9HTEt4QjFRR3hRTDliSkJueTB4MV9PX3N0bUtWTnJqektRYzgwclZKbVBtM0lKT2JUSlBMSGYwX0RPdW83RUNiV1VKTjU?oc=5",
+      "source": "10Haber",
+      "published": "Thu, 10 Dec 2026 04:48",
+      "sentiment": "Nötr",
+      "keywords": [],
+      "tickers": []
+    },
+    {
+      "title": "Borsa İstanbul’da kredili işlem hacmi zirveden yarı yarıya geriledi",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOcWwxZ0dhR2NybG1zQlUxQXlyRjZVQ2FXYTJ4TWFlNEItX19pMUlVVWF2X0N6V3ptakZoOUkxbkluS19OU3oyM0MyOVNzMVVpMzBhLTFVa1lIQmQxZWN2bkJxOG5DMVZ5dHQ0cUpFTnpjbENQUUlSTW5maGVWbzN2UXFCekVfamxLM013X3pKWVJIYWRkdjBtVlE0N0tfaXIxc1RCOA?oc=5",
+      "source": "Bloomberght",
+      "published": "Tue, 08 Dec 2026 05:55",
+      "sentiment": "Nötr",
+      "keywords": [],
+      "tickers": []
+    },
+    {
+      "title": "GCM/Nergiz: Borsada kademeli alım fırsatı var",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1VcVJmMDdhUDdKNHd6cG1QbkVXVXY4dG1sNGktTEtZUVRLa0dNR1UyQnRvWDUyZDd5bnJ3c2lCcEw0ak8weVA5R0tkWElCQUs4T293V3RpaVpzZWNiNDU2Um40TS1ZYUdqT25VWHF5R1VIY0E?oc=5",
+      "source": "Paratic Haber",
+      "published": "Wed, 09 Dec 2026 16:33",
+      "sentiment": "Nötr",
+      "keywords": [],
+      "tickers": []
+    },
+    {
+      "title": "Borsa: Para Çıkışı Yaşayan Hisseler (09.12.2026)",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQRTNYeWxiUFNhQ3F6STFPNmxOVW51aUpveWpObFRMVVNTUWhlWUtRVzNLWWxUcEo2N0h0d3hUaHhQYld5RnYxbU9CNXlWR2Q5QjZ1MWdUbUNHcV93blhtUWRLdXZ1eTlJbWVwTXVMN2Y1eW5EZkMtdlp3T2VNd1NMU3BzbjZyX01MV3duYg?oc=5",
+      "source": "Finans Hattı",
+      "published": "Wed, 09 Dec 2026 19:38",
+      "sentiment": "Nötr",
+      "keywords": [],
+      "tickers": []
+    },
+    {
+      "title": "BofA’nın en çok aldığı hisse 255 milyon TL ile Tüpraş oldu",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOZThQYmRDMk8zVFd3VzlQeHZmSkZkNDRMam9rSTJyQjdvTWpBQjN6RHozUzZiek40VkVTd2Jrb0VWaFFLMUVwbThSaEV4T0dyQXRTdDBucFZWRmlMZ0d5d1VzTGpFRDF1Ul9vNnhIU0NCOGloVXpIVmQwb1ZSNG1oTklCQVo?oc=5",
+      "source": "Paratic Haber",
+      "published": "Tue, 08 Dec 2026 20:15",
+      "sentiment": "Nötr",
+      "keywords": [],
+      "tickers": []
+    },
+    {
+      "title": "Borsa İstanbul Şirket Haberleri (9 Aralık)",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9KOVZRQVh1QjRMOGY4dXg4OExuZDJfUDdVaC0xZ3dQZzhnbG5mQk5qSVF2UnRya19NVHlYYzFWcDZCVkxfaHRfbjhiSUtnQ0VsQ05wdDY2U2dhd0czcm4wdWgtdG9LempIaHZhN3lsWkFKd2FSODc4SWtFMnl2dw?oc=5",
+      "source": "Borsa Gundem",
+      "published": "Wed, 09 Dec 2026 05:41",
+      "sentiment": "Nötr",
+      "keywords": [],
+      "tickers": []
+    },
+    {
+      "title": "Borsa İstanbul Pay Alım-Satım Haberleri (9 Aralık)",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOQ1ZwcGtHWVVFVTdzZnE4WDY0U1A0MGhGdWlaS2xBcDNpOHJycWdJUFRmUDlrcy15YXZiaWpPejRZR2hvNFNlWEtrVGdZQ1g5LWdjWThpbGt0VmdJb0xUSjNWMVJxQzBzTXlzajAxRnZKYlZEeHBXZ0lOYXU3dTJYWWVYRURiTDlJ?oc=5",
+      "source": "Borsa Gundem",
+      "published": "Wed, 09 Dec 2026 05:38",
       "sentiment": "Nötr",
       "keywords": [],
       "tickers": []
