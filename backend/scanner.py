@@ -2,11 +2,14 @@ import json
 import math
 import os
 import time
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 import requests
 import yfinance as yf
+
+TR_TZ = timezone(timedelta(hours=3))
+MAX_HISTORY_DAYS = 7
 
 FALLBACK_TICKERS = [
     "THYAO", "GARAN", "AKBNK", "ISCTR", "YKBNK", "KCHOL", "SAHOL",
@@ -82,19 +85,46 @@ def calculate_rsi(series, period=14):
 def calculate_momentum_score(daily_chg, weekly_chg, rs_weekly, rvol, close_pos, rsi, above_ema20, squeeze):
     """Faz 2 gelişmiş momentum ve anomali skoru (0-100)"""
     score = 50.0
-    score += np.clip(daily_chg * 2.2, -18, 18)      # Günlük ivme
-    score += np.clip(weekly_chg * 0.6, -12, 12)     # Haftalık trend
-    score += np.clip(rs_weekly * 0.6, -10, 10)      # Endekse göre ayrışma
+    score += np.clip(daily_chg * 2.2, -18, 18)
+    score += np.clip(weekly_chg * 0.6, -12, 12)
+    score += np.clip(rs_weekly * 0.6, -10, 10)
     if rvol >= 1.5:
-        score += min((rvol - 1.0) * 5.5, 14)        # Hacim patlaması
-    score += (close_pos - 0.5) * 18                 # Kapanış gücü
+        score += min((rvol - 1.0) * 5.5, 14)
+    score += (close_pos - 0.5) * 18
     if above_ema20:
         score += 4
     if 55 <= rsi <= 75:
         score += 4
     if squeeze and daily_chg > 0:
-        score += 5                                  # Sıkışma + yukarı kıpırdanma
+        score += 5
     return round(float(np.clip(score, 0, 100)), 1)
+
+def save_archive(output, tr_now):
+    """Günlük tarama sonucunu arşivler ve sadece son 7 iş gününü tutar."""
+    history_dir = os.path.join("data", "history")
+    os.makedirs(history_dir, exist_ok=True)
+
+    today_str = tr_now.strftime("%Y-%m-%d")
+    today_path = os.path.join(history_dir, f"{today_str}.json")
+    with open(today_path, "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+
+    all_files = sorted(
+        [fn for fn in os.listdir(history_dir) if fn.endswith(".json")],
+        reverse=True
+    )
+
+    for old_file in all_files[MAX_HISTORY_DAYS:]:
+        try:
+            os.remove(os.path.join(history_dir, old_file))
+        except Exception:
+            pass
+
+    kept_dates = [fn.replace(".json", "") for fn in all_files[:MAX_HISTORY_DAYS]]
+    with open(os.path.join("data", "history_index.json"), "w", encoding="utf-8") as f:
+        json.dump({"dates": kept_dates}, f, ensure_ascii=False, indent=2)
+
+    print(f"Arşiv güncellendi. Kayıtlı günler: {kept_dates}")
 
 def run_scan():
     fundamentals = fetch_bist_fundamentals()
@@ -164,7 +194,6 @@ def run_scan():
                 rsi_val = float(calculate_rsi(close).iloc[-1])
                 rsi_val = round(rsi_val, 1) if not np.isnan(rsi_val) else 50.0
 
-                # Bollinger Bandı Sıkışması (Son 20 günlük bant genişliği)
                 sma20 = close.rolling(20).mean()
                 std20 = close.rolling(20).std()
                 bb_width = ((4 * std20) / sma20).dropna()
@@ -174,7 +203,6 @@ def run_scan():
                     bb_percentile = float(np.percentile(bb_width.tail(60), 20))
                     is_squeeze = current_bb <= bb_percentile and current_bb < 0.14
 
-                # 52 Haftalık Zirveye Uzaklık (%)
                 high_52w = float(high.max())
                 dist_52w = ((last_close - high_52w) / high_52w) * 100 if high_52w > 0 else 0.0
 
@@ -190,7 +218,6 @@ def run_scan():
                     daily_chg, weekly_chg, rs_weekly, rvol, close_pos, rsi_val, above_ema20, is_squeeze
                 )
 
-                # Akıllı Etiketler
                 tags = []
                 if daily_chg >= 4.0 and rvol >= 1.8 and close_pos >= 0.85:
                     tags.append("Tavan Adayı")
@@ -232,8 +259,9 @@ def run_scan():
 
     results.sort(key=lambda x: x["momentum_score"], reverse=True)
 
+    tr_now = datetime.now(TR_TZ)
     output = {
-        "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "updated_at": tr_now.strftime("%Y-%m-%d %H:%M"),
         "xu100_weekly": round(xu100_weekly, 2),
         "total_scanned": len(results),
         "stocks": results
@@ -243,6 +271,7 @@ def run_scan():
     with open("data/bist_data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
 
+    save_archive(output, tr_now)
     print(f"Tamamlandı! {len(results)} hisse kaydedildi.")
 
 if __name__ == "__main__":
